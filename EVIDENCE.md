@@ -3,7 +3,8 @@
 This skill ran before compaction in long Claude Code sessions (Claude Opus, high
 effort) from 2026-11-27 to 2026-12-02: 14 reviews on three projects. Eleven were on an
 artificial-life simulation ([tesseract-folk](https://github.com/5zorro/tesseract-folk)),
-several of them at the end of unattended scheduled sessions; two on a desktop business
+five of them run by unattended scheduled sessions on their own (the source of the
+skill's "Unattended runs" section); two on a desktop business
 app; one on a Claude configuration kit and the
 [slow-thinking](https://github.com/5zorro/slow-thinking) rules. Every review kept the
 blind order: the author's list was written before the subagent started.

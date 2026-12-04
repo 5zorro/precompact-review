@@ -24,6 +24,11 @@ deliberate:
    written before any result exists.
 5. **A running tally**, one row per review, so you can see over time what each reviewer
    adds.
+6. **Unattended runs.** In scheduled tasks or relays of sessions, where no one is there
+   to answer, the session runs the review itself at a clean stopping point, writes its
+   decisions as cards to a file instead of asking, and ends instead of compacting, so
+   the next session starts fresh from the files. Say in the prompt that the run is
+   unattended.
 
 The full procedure is in [`SKILL.md`](SKILL.md).
 

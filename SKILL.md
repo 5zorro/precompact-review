@@ -1,6 +1,6 @@
 ---
 name: precompact-review
-description: Full review of the work since the last compaction, done before compacting. Answers two standing review questions (code gaps, memory gaps); the author reviews the code first and writes its findings down, then a fresh subagent that never sees them reviews the same code; the findings are matched (both / fresh only / author only), sorted, and tallied across reviews; the author also checks the code against the user's decisions; checks that every key detail is in a durable file; handles runs still in progress; reports coverage item by item. Use when the user types /precompact-review, says they are about to compact, or a context hook reports that their message mentions compacting.
+description: Full review of the work since the last compaction, done before compacting. Answers two standing review questions (code gaps, memory gaps); the author reviews the code first and writes its findings down, then a fresh subagent that never sees them reviews the same code; the findings are matched (both / fresh only / author only), sorted, and tallied across reviews; the author also checks the code against the user's decisions; checks that every key detail is in a durable file; handles runs still in progress; reports coverage item by item. Use when the user types /precompact-review, says they are about to compact, or a context hook reports that their message mentions compacting; in an unattended run, also at the first clean stopping point past the context threshold, and before ending a session whose committed code no review has covered.
 ---
 
 # Pre-compaction review
@@ -17,6 +17,10 @@ Two standing questions. Answer both, fully. They are the point of this skill:
 This runs late in long sessions, when attention is thinnest. Do not shorten it
 because the context is large. Anything you cannot cover is marked "not checked" with
 the reason; never skip it silently. Stop building while this runs.
+
+No one present (a scheduled task, or a relay of sessions run one after another)?
+Follow "Unattended runs" at the end: it changes when the review runs, where its
+decisions and report go, and how the session ends.
 
 Two reviewers, because each is blind to something different. The **author** (this
 session) knows why each choice was made and what the user decided, but shares its own
@@ -207,3 +211,32 @@ Last, confirm that everything the next context needs is in a durable file, so a 
 line: it only repeats what the files already hold, and its benefit has never been
 measured. If, after compactions, the user finds themselves re-explaining things, that
 is the evidence to reconsider.
+
+## Unattended runs
+
+A run is unattended when its prompt or the project's instructions say so: no one will
+read the chat or answer a question until later. Without that, assume the user is
+there. In an unattended run, the steps above hold, with these changes:
+
+- **When to run it.** No one will type `/precompact-review`, so run it yourself, in
+  full: when the context passes the threshold in your instructions at a clean stopping
+  point (a finished, verified step, not the middle of a change), and before the session
+  ends if it committed code that no review in this session has covered, whatever the
+  context size.
+- **End the session instead of compacting.** After the review, write where the work
+  stands into the project's handoff notes, commit locally, and end the session. The
+  next session starts fresh from the files alone, which also tests whether step 6
+  left anything out. A compaction would summarise with no one there to check the
+  summary.
+- **Decisions go to a file, not to chat.** Write each decision the user must make as a
+  short card (the question, the options, the measured facts, what each option would
+  cost) in the file the user reads for them (the project's open items, or a decisions
+  file named in its instructions), then carry on with work that doesn't depend on it.
+  Never wait for an answer.
+- **The report goes to a file too.** Put the coverage table and the comparison in the
+  session's log or the handoff notes; no one reads the chat. Append the tally row as
+  usual.
+- **Fix only what needs no decision.** Small fixes as in step 7. Anything that changes
+  scope, deletes data, or reverses a choice the user made becomes a card.
+- **Write to the project, not to the agent's own memory.** The user reviews the
+  project's files; memory written in an unattended run goes unseen.

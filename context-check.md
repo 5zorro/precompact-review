@@ -45,7 +45,9 @@ current context size, at the start of every turn.
 - 250,000 or more: once per turn, in the closing message, give the context size and
   one suggestion: run `/precompact-review` now, or name the next clean stopping point
   for it (a finished, verified step, not the middle of a change). Suggest only: do not
-  compact, start the review, or begin wrap-down steps on your own.
+  compact, start the review, or begin wrap-down steps on your own. In an unattended
+  run (no user present), run the review yourself at that stopping point instead, as
+  the skill's "Unattended runs" section says.
 - If the hook's note says the user's message mentions compacting, follow that note
   (the precompact-review skill).
 - If no "Context tokens" line arrives at all at the start of a turn, say once that the
