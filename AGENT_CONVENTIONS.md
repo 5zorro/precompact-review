@@ -1,0 +1,28 @@
+# Agent conventions
+
+Working rules for anyone changing this repo, human or coding agent.
+
+- The maintainer (5zorro) does all git pushes. Agents may commit locally.
+- No Co-Authored-By or other AI attribution lines in commits or PRs.
+
+## What this is
+
+A Claude Code skill (`SKILL.md`), an optional context hook (`hooks/context_check.py`,
+set up as in `context-check.md`), and the evidence behind the skill (`EVIDENCE.md`).
+
+## Rules
+
+1. **One home per rule.** The procedure lives only in `SKILL.md`; the context threshold
+   only in the instructions snippet in `context-check.md`. The README summarises and
+   links; it never restates them in full.
+2. **The checklist is the deliberate exception.** The maintainability list in step 2 of
+   `SKILL.md` is meant to be copied into the user's global instructions too, because a
+   pointer to it gets skipped at review time. Keep the copy in the skill.
+3. **Evidence before changes.** A change to the procedure says what observation
+   prompted it, in `EVIDENCE.md` or the commit message. A step changed on reasoning
+   alone is marked as untested.
+4. **Honest scope.** The evidence is a case study (one user, one model, one week). Don't
+   write it up as a general result.
+5. **No private material.** Counts and short paraphrases from the private tally are
+   fine; its text, private project names, and anything about the maintainer's work or
+   identity are not.

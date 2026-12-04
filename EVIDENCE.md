@@ -1,0 +1,71 @@
+# Evidence: 14 reviews, two reviewers
+
+This skill ran before compaction in long Claude Code sessions (Claude Opus, high
+effort) from 2026-11-27 to 2026-12-02: 14 reviews on three projects. Eleven were on an
+artificial-life simulation ([tesseract-folk](https://github.com/5zorro/tesseract-folk)),
+several of them at the end of unattended scheduled sessions; two on a desktop business
+app; one on a Claude configuration kit and the
+[slow-thinking](https://github.com/5zorro/slow-thinking) rules. Every review kept the
+blind order: the author's list was written before the subagent started.
+
+Each review added one row to the tally (see step 9 of the skill). Everything below is
+counted from those rows. It is one user, one model, one week: read it as a case study,
+not a benchmark.
+
+## 1. Each reviewer finds what the other misses
+
+| Found by | Real defects | Share of 245 |
+|---|---|---|
+| Both | 46 | 19% |
+| Fresh reviewer only | 145 | 59% |
+| Author only | 50 | 20% |
+| Author's intent check (code against the user's decisions) | 4 | 2% |
+
+The fresh reviewer found 191 of the 245 defects (78%). The author found 100 (41%),
+counting its intent check. Without the author, 54 defects would have gone unnoticed;
+without the fresh reviewer, 145 would have.
+
+In all 14 reviews the fresh reviewer alone found more than the author alone. In 7, its
+notes say it *ran*, *reproduced* or *measured* the problem; the author mostly reasoned
+about code it remembered writing.
+
+## 2. They find different kinds of defect
+
+- **Fresh only**, typically: stability bugs it reproduced by running the code (a file
+  replace that crashed on Windows while another process held the file open; a
+  one-dimensional world that crashed with an index error; two engines that should agree
+  giving different results); numbers copied wrongly from a private log into public
+  write-ups; failures that were silent; code paths with no test.
+- **Author only**, typically: the project's records rather than its code. Stale
+  docstrings, handoff lists and plan statuses; evidence left only in a scratch folder;
+  the same fact kept in several places; a plan item neither built nor marked deferred.
+  The author knows what the records were meant to say.
+- **Intent** (4): code that broke a decision made in chat, for example a scheduled task
+  still running at medium effort after the user chose high. The fresh reviewer is
+  never given the decisions, so only the author can find these.
+
+## 3. False alarms
+
+The fresh reviewer raised 5 false alarms, the author 13. The fresh reviewer's were
+mostly things defined in files it could not see (a private planning file) or a
+project-wide convention it didn't know. The author's were mostly worries it had not
+checked: in two reviews it flagged a cost that the fresh reviewer then measured (1-2%,
+and about 6 ms a frame), and found harmless.
+
+A further 12 findings were deliberate choices whose reason lived only in the
+conversation. They were written down where the next reader meets them.
+
+## What is not shown
+
+- **Who judged.** The author sorted every finding, its own included, into real, false
+  alarm, or deliberate. The rule is to be as strict with one's own list as with the
+  other's, but the sorting was not checked by a third party.
+- **Effort.** The subagent ran at high effort from 2026-11-28; earlier reviews used
+  the default. The rows are too few to compare the two.
+- **Cost.** Neither the tokens nor the time a review takes were measured.
+- **Missed defects.** Only defects that one of the two reviewers found are counted.
+  How many neither found is unknown; planting known defects in a copy of a real change
+  would measure it.
+- **Transfer.** Whether the split holds for other models, other users, or short
+  sessions. Every review here came late in a long session, when the author's attention
+  is thinnest, which is the case the skill is built for.

@@ -1,0 +1,2 @@
+# LF everywhere, so the rules read the same on every system.
+* text=auto eol=lf
