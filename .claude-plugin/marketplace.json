@@ -1,0 +1,8 @@
+{
+  "name": "5zorro-precompact-review",
+  "description": "The precompact-review plugin by 5zorro, installable straight from this repository.",
+  "owner": { "name": "5zorro", "url": "https://github.com/5zorro" },
+  "plugins": [
+    { "name": "precompact-review", "source": "./" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "precompact-review",
+  "displayName": "Pre-compaction review",
+  "version": "0.1.0",
+  "description": "A review to run before a long session compacts: the session lists the gaps in its own work first, then a fresh subagent reviews the same changes blind; the two lists are compared, and every key detail is written to durable files.",
+  "author": { "name": "5zorro", "url": "https://github.com/5zorro" },
+  "homepage": "https://github.com/5zorro/precompact-review",
+  "repository": "https://github.com/5zorro/precompact-review",
+  "license": "AGPL-3.0-or-later",
+  "keywords": ["code review", "context", "compaction", "handoff"]
+}

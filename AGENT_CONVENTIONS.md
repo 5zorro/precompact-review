@@ -7,8 +7,10 @@ Working rules for anyone changing this repo, human or coding agent.
 
 ## What this is
 
-A Claude Code skill (`SKILL.md`), an optional context hook (`hooks/context_check.py`,
-set up as in `context-check.md`), and the evidence behind the skill (`EVIDENCE.md`).
+A Claude Code plugin holding one skill (`skills/precompact-review/SKILL.md`), an
+optional context hook (`hooks/context_check.py`, set up as in `context-check.md`; the
+plugin does not register it), and the evidence behind the skill (`EVIDENCE.md`). The
+manifest is `.claude-plugin/plugin.json`; raise its `version` with every release.
 
 ## Rules
 

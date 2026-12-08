@@ -30,7 +30,7 @@ deliberate:
    the next session starts fresh from the files. Say in the prompt that the run is
    unattended.
 
-The full procedure is in [`SKILL.md`](SKILL.md).
+The full procedure is in [`SKILL.md`](skills/precompact-review/SKILL.md).
 
 ## What 14 reviews showed
 
@@ -42,18 +42,24 @@ decisions. Neither would have been enough alone. Details and caveats are in
 
 ## Install
 
-Clone this repository and link (or copy) the folder into your Claude Code skills
-directory as `precompact-review`:
+As a Claude Code plugin (Claude Code 2.1.275 or later):
+
+```
+/plugin install precompact-review --marketplace 5zorro/precompact-review
+```
+
+Or clone this repository and link (or copy) the skill's folder,
+`skills/precompact-review`, into your Claude Code skills directory:
 
 ```bash
 git clone https://github.com/5zorro/precompact-review.git
-ln -s "$PWD/precompact-review" ~/.claude/skills/precompact-review
+ln -s "$PWD/precompact-review/skills/precompact-review" ~/.claude/skills/precompact-review
 ```
 
 On Windows, a directory junction works without admin rights:
 
 ```powershell
-New-Item -ItemType Junction -Path "$HOME\.claude\skills\precompact-review" -Target "C:\path\to\precompact-review"
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\precompact-review" -Target "C:\path\to\precompact-review\skills\precompact-review"
 ```
 
 Then type `/precompact-review` when you are about to compact, or say so in a message.
@@ -61,6 +67,15 @@ Then type `/precompact-review` when you are about to compact, or say so in a mes
 **Optional:** to have Claude tell you when the context is large, and suggest the next
 clean stopping point for the review, add the context hook in
 [`context-check.md`](context-check.md).
+
+## What it sends and stores
+
+- Nothing leaves your machine except through your own Claude session: the review runs
+  in that session, plus one fresh subagent it starts there.
+- It writes to your project's own files (fixes, open items, handoff notes) and appends
+  one row per review to a tally file, by default `~/.claude/review-tally.md`.
+- The optional context hook reads the session's transcript on your machine to count
+  tokens, and sends nothing.
 
 ## Works with
 
