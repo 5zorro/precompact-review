@@ -1,0 +1,81 @@
+<!-- Source of .claude-plugin/icon.png (the plugin directory takes PNG, not SVG).
+     Re-render at 1024 px with a headless browser, for example:
+     msedge --headless=new --hide-scrollbars --window-size=1024,1024 --screenshot=icon.png art/icon-source.svg
+     The directory keeps the icon it saw first; a changed icon does not update a listing. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <style>
+      .o { stroke: #3b2a1c; stroke-width: 14; stroke-linejoin: round; stroke-linecap: round; }
+      .t { stroke: #3b2a1c; stroke-width: 8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .fold { stroke: #b84f6c; stroke-width: 9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="1024" height="1024" fill="#ffffff"/>
+
+  <!-- ground shadow -->
+  <ellipse cx="512" cy="980" rx="400" ry="24" fill="#e8e2d8"/>
+
+  <!-- posts -->
+  <rect class="o" x="150" y="150" width="70" height="800" rx="10" fill="#a8703e"/>
+  <rect class="o" x="804" y="150" width="70" height="800" rx="10" fill="#a8703e"/>
+  <line class="t" x1="185" y1="260" x2="185" y2="420" stroke="#7d4f27" opacity="0.6"/>
+  <line class="t" x1="839" y1="300" x2="839" y2="480" stroke="#7d4f27" opacity="0.6"/>
+  <!-- feet -->
+  <rect class="o" x="120" y="920" width="130" height="40" rx="12" fill="#8a5a30"/>
+  <rect class="o" x="774" y="920" width="130" height="40" rx="12" fill="#8a5a30"/>
+
+  <!-- screw (behind beam and plate) -->
+  <rect class="o" x="482" y="70" width="60" height="420" rx="8" fill="#a9b2bb"/>
+  <g class="t">
+    <path d="M482 270 L542 250"/><path d="M482 310 L542 290"/><path d="M482 350 L542 330"/>
+    <path d="M482 390 L542 370"/><path d="M482 430 L542 410"/><path d="M482 470 L542 450"/>
+  </g>
+
+  <!-- crossbeam -->
+  <rect class="o" x="110" y="150" width="804" height="90" rx="14" fill="#c08a52"/>
+  <line class="t" x1="160" y1="185" x2="400" y2="185" stroke="#8a5a30" opacity="0.55"/>
+  <line class="t" x1="620" y1="205" x2="860" y2="205" stroke="#8a5a30" opacity="0.55"/>
+  <!-- nut on the beam -->
+  <rect class="o" x="452" y="128" width="120" height="40" rx="8" fill="#8f99a3"/>
+
+  <!-- T handle -->
+  <rect class="o" x="300" y="64" width="424" height="36" rx="18" fill="#c08a52"/>
+  <circle class="o" cx="300" cy="82" r="30" fill="#a8703e"/>
+  <circle class="o" cx="724" cy="82" r="30" fill="#a8703e"/>
+  <rect class="o" x="478" y="52" width="68" height="60" rx="10" fill="#8f99a3"/>
+  <!-- turning arrows -->
+  <path class="t" d="M250 40 Q 200 60 214 110" stroke="#3b2a1c"/>
+  <path class="t" d="M214 110 l-6 -30 M214 110 l24 -18"/>
+  <path class="t" d="M774 124 Q 824 104 810 54"/>
+  <path class="t" d="M810 54 l6 30 M810 54 l-24 18"/>
+
+  <!-- brain, squashed: flat top under the plate, lobed sides bulging past it -->
+  <path class="o" fill="#f6a9bd"
+        d="M290 548 C 252 548 232 578 244 604 C 224 624 230 668 262 680 C 270 700 290 708 310 706 L 714 706 C 734 708 754 700 762 680 C 794 668 800 624 780 604 C 792 578 772 548 734 548 Z"/>
+  <path class="fold" d="M512 552 C 500 600 526 640 508 700"/>
+  <path class="fold" d="M300 588 c 20 -22 50 -12 54 6 c 4 18 30 22 44 6 c 12 -14 34 -10 40 6"/>
+  <path class="fold" d="M258 640 c 20 -10 40 4 38 22"/>
+  <path class="fold" d="M330 650 c 18 20 48 18 58 0 c 8 -14 30 -12 38 4"/>
+  <path class="fold" d="M556 600 c 6 -18 30 -22 42 -6 c 10 14 32 14 42 0 c 10 -14 34 -10 42 8"/>
+  <path class="fold" d="M556 660 c 18 -20 44 -12 50 6 c 6 16 32 18 44 2 c 8 -10 28 -8 40 6"/>
+  <path class="fold" d="M736 616 c 14 8 22 24 16 44"/>
+
+  <!-- pressing plate -->
+  <rect class="o" x="270" y="484" width="484" height="62" rx="12" fill="#c08a52"/>
+  <line class="t" x1="300" y1="515" x2="480" y2="515" stroke="#8a5a30" opacity="0.55"/>
+
+  <!-- tub -->
+  <path class="o" fill="#b07a45" d="M256 700 L768 700 L738 850 L286 850 Z"/>
+  <g class="t" stroke="#7d4f27" opacity="0.7">
+    <path d="M362 700 L372 850"/><path d="M468 700 L472 850"/><path d="M556 700 L552 850"/><path d="M662 700 L652 850"/>
+  </g>
+  <path class="o" fill="#9aa3ad" d="M261 726 L763 726 L758 750 L266 750 Z"/>
+  <path class="o" fill="#9aa3ad" d="M276 800 L748 800 L744 822 L280 822 Z"/>
+
+  <!-- spout and oil -->
+  <path class="o" fill="#8f99a3" d="M492 848 L532 848 L526 878 L498 878 Z"/>
+  <path class="o" fill="#d4c232" d="M512 890 c -9 12 -12 19 -12 26 a 12 12 0 0 0 24 0 c 0 -7 -3 -14 -12 -26 Z"/>
+  <!-- bowl -->
+  <path class="o" fill="#e9e4da" d="M420 944 L604 944 C 600 982 560 998 512 998 C 464 998 424 982 420 944 Z"/>
+  <ellipse cx="512" cy="949" rx="80" ry="9" fill="#d4c232"/>
+</svg>
