@@ -3,6 +3,6 @@
   "description": "The precompact-review plugin by 5zorro, installable straight from this repository.",
   "owner": { "name": "5zorro", "url": "https://github.com/5zorro" },
   "plugins": [
-    { "name": "precompact-review", "source": "./" }
+    { "name": "precompact-review", "source": "./plugin" }
   ]
 }

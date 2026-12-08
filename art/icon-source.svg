@@ -1,6 +1,6 @@
-<!-- Source of .claude-plugin/icon.png (the plugin directory takes PNG, not SVG).
+<!-- Source of plugin/.claude-plugin/icon.png (the plugin directory takes PNG, not SVG).
      Re-render at 1024 px with a headless browser, for example:
-     msedge --headless=new --hide-scrollbars --window-size=1024,1024 --screenshot=icon.png art/icon-source.svg
+     msedge --headless=new --hide-scrollbars --window-size=1024,1024 --screenshot=plugin/.claude-plugin/icon.png art/icon-source.svg
      The directory keeps the icon it saw first; a changed icon does not update a listing. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>

@@ -7,10 +7,17 @@ Working rules for anyone changing this repo, human or coding agent.
 
 ## What this is
 
-A Claude Code plugin holding one skill (`skills/precompact-review/SKILL.md`), an
-optional context hook (`hooks/context_check.py`, set up as in `context-check.md`; the
-plugin does not register it), and the evidence behind the skill (`EVIDENCE.md`). The
-manifest is `.claude-plugin/plugin.json`; raise its `version` with every release.
+A Claude Code plugin in `plugin/` holding one skill
+(`plugin/skills/precompact-review/SKILL.md`), an optional context hook
+(`hooks/context_check.py`, set up as in `context-check.md`; the plugin does not register
+it), and the evidence behind the skill (`EVIDENCE.md`). The manifest is
+`plugin/.claude-plugin/plugin.json`; raise its `version` with every release. The root
+`.claude-plugin/marketplace.json` points GitHub installs at `plugin/`.
+
+Only `plugin/` is submitted to the Claude directory, which refuses scripts and styled
+SVGs from unverified publishers (2026-12-08): keep code, hooks and the icon's SVG
+source outside it. `plugin/README.md` is the directory listing's text; when the README's
+summary or "what it sends" changes, check it too.
 
 ## Rules
 

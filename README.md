@@ -30,7 +30,7 @@ deliberate:
    the next session starts fresh from the files. Say in the prompt that the run is
    unattended.
 
-The full procedure is in [`SKILL.md`](skills/precompact-review/SKILL.md).
+The full procedure is in [`SKILL.md`](plugin/skills/precompact-review/SKILL.md).
 
 ## What 14 reviews showed
 
@@ -49,18 +49,22 @@ As a Claude Code plugin (Claude Code 2.1.275 or later):
 ```
 
 Or clone this repository and link (or copy) the skill's folder,
-`skills/precompact-review`, into your Claude Code skills directory:
+`plugin/skills/precompact-review`, into your Claude Code skills directory:
 
 ```bash
 git clone https://github.com/5zorro/precompact-review.git
-ln -s "$PWD/precompact-review/skills/precompact-review" ~/.claude/skills/precompact-review
+ln -s "$PWD/precompact-review/plugin/skills/precompact-review" ~/.claude/skills/precompact-review
 ```
 
 On Windows, a directory junction works without admin rights:
 
 ```powershell
-New-Item -ItemType Junction -Path "$HOME\.claude\skills\precompact-review" -Target "C:\path\to\precompact-review\skills\precompact-review"
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\precompact-review" -Target "C:\path\to\precompact-review\plugin\skills\precompact-review"
 ```
+
+The plugin is the `plugin/` folder, and only that folder is submitted to the Claude
+directory: the directory doesn't take scripts (such as the hook below) or SVG files with
+styles from unverified publishers, so those stay outside it.
 
 Then type `/precompact-review` when you are about to compact, or say so in a message.
 
@@ -70,12 +74,9 @@ clean stopping point for the review, add the context hook in
 
 ## What it sends and stores
 
-- Nothing leaves your machine except through your own Claude session: the review runs
-  in that session, plus one fresh subagent it starts there.
-- It writes to your project's own files (fixes, open items, handoff notes) and appends
-  one row per review to a tally file, by default `~/.claude/review-tally.md`.
-- The optional context hook reads the session's transcript on your machine to count
-  tokens, and sends nothing.
+What the skill sends and stores is in the plugin's
+[README](plugin/README.md#what-it-sends-and-stores). The optional context hook reads the
+session's transcript on your machine to count tokens, and sends nothing.
 
 ## Works with
 
