@@ -15,7 +15,10 @@ it), and the evidence behind the skill (`EVIDENCE.md`). The manifest is
 `.claude-plugin/marketplace.json` points GitHub installs at `plugin/`.
 
 Only `plugin/` is submitted to the Claude directory, which refuses scripts and styled
-SVGs from unverified publishers (2026-12-08): keep code, hooks and the icon's SVG
+SVGs from unverified publishers (source: the portal's validation of 79797d4..db96c52 on
+2026-12-08, a blocking issue that begins "The directory accepts scripts, programs, and
+other restricted files only from Verified organizations"; the public pre-submission
+checklist only says such files are held for a reviewer): keep code, hooks and the icon's SVG
 source outside it. `plugin/README.md` is the directory listing's text; when the README's
 summary or "what it sends" changes, check it too.
 

@@ -66,7 +66,8 @@ The plugin is the `plugin/` folder, and only that folder is submitted to the Cla
 directory: the directory doesn't take scripts (such as the hook below) or SVG files with
 styles from unverified publishers, so those stay outside it.
 
-Then type `/precompact-review` when you are about to compact, or say so in a message.
+Then type `/precompact-review` when you are about to compact (as a plugin:
+`/precompact-review:precompact-review`), or say so in a message.
 
 **Optional:** to have Claude tell you when the context is large, and suggest the next
 clean stopping point for the review, add the context hook in

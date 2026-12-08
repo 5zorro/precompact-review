@@ -14,8 +14,9 @@ the review deliberate.
 - **Durable files:** every key detail goes into the project's files before compaction,
   and a running tally shows over time what each reviewer adds.
 
-Type `/precompact-review` when you are about to compact, or say so in a message. In
-Claude Code you can also install it straight from GitHub:
+Type `/precompact-review:precompact-review` (the plugin's name, then the skill's) when
+you are about to compact, or just say so in a message. In Claude Code you can also
+install it straight from GitHub:
 
 ```
 /plugin install precompact-review --marketplace 5zorro/precompact-review
