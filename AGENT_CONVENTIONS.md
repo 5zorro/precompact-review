@@ -23,14 +23,15 @@ source outside it. `plugin/README.md` is the directory listing's text; when the 
 summary or "what it sends" changes, check it too.
 
 The directory's policy check also matches words in every file under `plugin/` (source:
-its "Directory policy failed" result on 0.1.1, 2026-12-12). Keep out of `plugin/`:
-install steps and shell or package-manager commands, web addresses (except the
-`homepage` field in `plugin.json`), paths into `~/.claude`, settings or credentials file
+its "Directory policy failed" results on 0.1.1 and 0.1.2, 2026-12-12). Keep out of
+`plugin/`: install steps and shell or package-manager commands, any web address (the
+check flagged `homepage` in `plugin.json` and the AGPL text in a copied LICENSE, though
+its message says both are allowed), paths into `~/.claude`, settings or credentials file
 names, hook names and the word "hook", and tool names. Those belong in the top-level
-README. Ignore `claude plugin validate`'s advice to add an install line to
-`plugin/README.md`: the policy check rejects it. Two flags stay and are appealed, not
-edited: SKILL.md starts a subagent (the point of the skill), and LICENSE is the AGPL
-text with its own web addresses.
+README. So `plugin/` has no LICENSE file: `plugin.json`'s `license` field and the line
+in `plugin/README.md` name the license, and the full text is the root `LICENSE`. Ignore
+`claude plugin validate`'s advice to add an install line to `plugin/README.md`: the
+policy check rejects it. Saying that the skill starts a subagent passed the check.
 
 ## Rules
 
