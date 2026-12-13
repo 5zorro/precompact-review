@@ -1,6 +1,6 @@
 ---
 name: precompact-review
-description: Full review of the work since the last compaction, done before compacting. Answers two standing review questions (code gaps, memory gaps); the author reviews the code first and writes its findings down, then a fresh subagent that never sees them reviews the same code; the findings are matched (both / fresh only / author only), sorted, and tallied across reviews; the author also checks the code against the user's decisions; checks that every key detail is in a durable file; handles runs still in progress; reports coverage item by item. Use when the user types /precompact-review, says they are about to compact, or a context hook reports that their message mentions compacting; in an unattended run, also at the first clean stopping point past the context threshold, and before ending a session whose committed code no review has covered.
+description: Full review of the work since the last compaction, done before compacting. Answers two standing review questions (code gaps, memory gaps); the author reviews the code first and writes its findings down, then a fresh subagent that never sees them reviews the same code; the findings are matched (both / fresh only / author only), sorted, and tallied across reviews; the author also checks the code against the user's decisions; checks that every key detail is in a durable file; handles runs still in progress; reports coverage item by item. Use when the user types /precompact-review, says they are about to compact, or a context-size note says their message mentions compacting; in an unattended run, also at the first clean stopping point past the context threshold, and before ending a session whose committed code no review has covered.
 ---
 
 # Pre-compaction review
@@ -89,7 +89,7 @@ A1, A2..., **in chat**.
 ## 4. Fresh subagent (after the author's list is written)
 
 Then hand the changed-file list to a **general-purpose** subagent, in the background,
-at **high effort** (in Claude Code, the Agent tool's `effort: "high"`). The author
+at **high effort** (set its effort to high when you start it). The author
 keeps the session's own effort: changing a session's effort reloads its whole context.
 Never use a fork: a fork inherits this conversation, including your list and your
 reasons. The subagent starts with an empty context, so it reviews with the discipline
@@ -187,7 +187,8 @@ notable cases, namely a real defect only one reviewer caught and what kind it wa
 (intent, security, a copied block...). Then what was not verified.
 
 **Append one row to the review tally**, `review-tally.md` in the agent's user folder
-(for Claude Code, `~/.claude/review-tally.md`), so it builds up across projects. If
+(for Claude Code, its folder in the user's home directory), so it builds up across
+projects. If
 the file doesn't exist, create it with this header:
 
 ```markdown

@@ -15,21 +15,15 @@ the review deliberate.
   and a running tally shows over time what each reviewer adds.
 
 Type `/precompact-review:precompact-review` (the plugin's name, then the skill's) when
-you are about to compact, or just say so in a message. In Claude Code you can also
-install it straight from GitHub:
-
-```
-/plugin install precompact-review --marketplace 5zorro/precompact-review
-```
+you are about to compact, or just say so in a message.
 
 ## What it sends and stores
 
 - Nothing leaves your machine except through your own Claude session: the review runs
   in that session, plus one fresh subagent it starts there.
 - It writes to your project's own files (fixes, open items, handoff notes) and appends
-  one row per review to a tally file, by default `~/.claude/review-tally.md`.
+  one row per review to a tally file, `review-tally.md` in your Claude user folder.
 
-The evidence from 14 reviews, an optional context-size hook, and manual install steps
-are in the [repository](https://github.com/5zorro/precompact-review).
+The evidence from 14 reviews and other ways to set it up are on the project's own page.
 
 License: AGPL-3.0-or-later. Copyright (C) 2026 5zorro.
