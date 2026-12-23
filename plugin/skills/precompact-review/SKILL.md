@@ -154,7 +154,8 @@ off (build folders, ports, a running app); which project checks must wait for pa
 
 Then tell the user, in a few lines: what is being reviewed, that every key detail is in
 a file, that **a bare `/compact` is safe now**, and that the app should stay open until
-the review reports, because closing it ends both reviewers. Don't write a tailored
+the review reports, because closing it should end both reviewers (expected, not
+tried). Don't write a tailored
 `/compact <instructions>` line: it only repeats what the files already hold, and its
 benefit has never been measured. If, after compactions, the user finds themselves
 re-explaining things, that is the evidence to reconsider.
@@ -293,7 +294,8 @@ Write `report.md` in the handover folder, and return a short version of it:
    namely a real defect only one reviewer caught and what kind it was (intent, security,
    a copied block...). Then what was not verified.
 
-**Append one row to the review tally**, `review-tally.md` in the agent's user folder
+**Append one row to the review tally** (its Notable column also names the private notes the
+fresh reviewer was given), `review-tally.md` in the agent's user folder
 (for Claude Code, its folder in the user's home directory) unless your instructions name
 another place, so it builds up across projects. If the file doesn't exist, create it
 with this header:
@@ -337,7 +339,9 @@ stopping point, with the work committed:
    verified.
 
 **Not passed:** merge nothing. Tell the user what is missing, and finish it or ask. If it
-is given up, still do point 4: the worktree and the folders hold copies of private notes.
+is given up, still do point 4, since the worktree and the folders hold copies of private
+notes; its branch isn't merged, so the safe delete refuses: ask the user whether to keep it
+or drop its fixes with a forced delete.
 
 **While a review is open or not passed, nothing is pushed, released or exported.** If the
 user asks for that, say that a review is open first.
