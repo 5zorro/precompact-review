@@ -74,9 +74,14 @@ compact in the middle):
   and one wait command can't last as long as a review;
 - the fresh reviewer knew the method, because its instructions were part of the change.
 
-Still untested, so read it as a design, not a result: that a fork carries on through its
-parent session's compaction. Claude Code's docs say subagent transcripts are kept apart
-from it, not that this was tested.
+A second run (the same evening; the game's stall recorder and the fixes from the first):
+- the user compacted about two minutes after the author's fork started, and the fork
+  carried on: it finished its list, met the fresh report in the file, fixed and tested;
+- the private notes copied for the fresh reviewer held the reasons for the choices and
+  defects already known, so it was less blind than meant. Since then only the notes the
+  changed files point to are copied.
+
+Still untested: the app closing during a review.
 
 What the change gives up: blindness used to follow from the order alone (the author's
 list existed before the fresh reviewer did). In the background the two run side by side,

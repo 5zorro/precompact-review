@@ -30,12 +30,12 @@ comparison shows what each reviewer adds.
 
 - **In the background** (the default when the user is present): only part 1 holds the
   user up. A fork of this session is the author: it starts with the whole conversation
-  and has its own context, so this session's compaction should not touch it (documented,
-  not yet seen in practice). Follow parts 1, 2 and 3.
+  and has its own context, so it carries on when this session compacts. Follow parts 1, 2
+  and 3.
 - **In place** (this session does everything, and building stops meanwhile): in an
   unattended run, in a folder without git, when you may not commit, when the agent can't
-  start a fork, or when the user asks for it. Follow "In place" near the end, and "Unattended runs" if no one
-  is present.
+  start a fork, or when the user asks for it. Follow "In place" near the end, and
+  "Unattended runs" if no one is present.
 
 | Part | Who | When |
 |---|---|---|
@@ -108,8 +108,14 @@ predictions, mark HIT or MISS, and close or reopen the "pending run" items.
    - the **author's folder**: the author's list. Never name this folder to the fresh
      reviewer.
 4. **Copy what git ignores and the review needs**, since the worktree doesn't have it:
-   private notes into the handover folder, to read; build output or caches the tests need
-   into the worktree. Copy the notes **before** point 5.
+   - into the handover folder, to read: only the private notes the changed files point to
+     (a log of measurements, say). Not the lists of open items and decisions: they hold
+     the reasons and the defects already known, and a fresh reviewer who has read them is
+     no longer fresh. Copy the notes **before** point 5, and name them in the tally row.
+   - into the worktree: build output or caches the tests need.
+
+   Never copy passwords, keys or other secrets, which ignored files often hold. If a test
+   needs them, leave that test for the merge.
 5. **Write a "Review open" note** in the project's open-items list (or handoff notes):
    the commit reviewed, the branch, the worktree, both folders, both agents' ids (once
    they are started), and "when it ends, do part 3 of precompact-review". The compacted
@@ -234,7 +240,7 @@ Be as strict with your own list as with the other: an author finding that turns 
 be a false alarm counts as one.
 
 **Then check intent**, which only the author can do: for each decision the user made
-(from the inventory), confirm the code does what was decided. Also look for anything
+(your `intent.md`), confirm the code does what was decided. Also look for anything
 the user stated in chat as a rule or constraint that the code breaks. Intent findings
 are counted on their own, not as "author only": the fresh reviewer was never given what
 it needs to find them.
@@ -295,9 +301,9 @@ with this header:
 
 One row per /precompact-review. Counts are of real findings unless marked FA.
 Blind: "no" if either list reached the other reviewer before it was closed, or if one
-list is missing (keep the row, leave it out of the comparison). Intent: real findings from the author's intent
-check. Undoc: deliberate but undocumented choices. FA: false alarms. Notable: a real
-defect only one reviewer caught, and its kind.
+list is missing (keep the row, leave it out of the comparison). Intent: real findings
+from the author's intent check. Undoc: deliberate but undocumented choices. FA: false
+alarms. Notable: a real defect only one reviewer caught, and its kind.
 
 | Date | Project | Blind | Both | Fresh only | Author only | Intent | Undoc | FA fresh | FA author | Notable |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -352,8 +358,8 @@ steps above hold, with these changes:
 - **No worktree and no merge:** the fresh reviewer reads the project itself (for a folder
   without git, give it your list from step 1 of what changed), and you fix there.
 - **The report goes in chat,** decisions first. Then, if the work was committed, move the
-  `last-reviewed` tag to the commit that was reviewed. Confirm that everything the next context needs is in a
-  durable file, and say that a bare `/compact` is enough.
+  `last-reviewed` tag to the commit that was reviewed. Confirm that everything the next
+  context needs is in a durable file, and say that a bare `/compact` is enough.
 
 # Unattended runs
 

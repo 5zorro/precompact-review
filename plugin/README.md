@@ -30,7 +30,10 @@ you are about to compact, or just say so in a message.
   one row per review to a tally file, `review-tally.md` in your Claude user folder.
 - In a git repository it commits your work before the review, adds a temporary branch, a
   worktree folder beside the project and two scratch folders, removes them after the
-  merge, and keeps one local tag, `last-reviewed`.
+  merge, and keeps one local tag, `last-reviewed`. It copies into them what git ignores
+  and the review needs: notes the changes point to, and build output. It is told never to
+  copy secrets. If a review doesn't pass, the copies stay until you or the session
+  removes them.
 
 The evidence from 14 reviews and other ways to set it up are on the project's own page.
 
