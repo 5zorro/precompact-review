@@ -1,13 +1,13 @@
 ---
 name: precompact-review
-description: Full review of the work since the last compaction, done before compacting. Answers two standing review questions (code gaps, memory gaps); the author reviews the code first and writes its findings down, then a fresh subagent that never sees them reviews the same code; the findings are matched (both / fresh only / author only), sorted, and tallied across reviews; the author also checks the code against the user's decisions; checks that every key detail is in a durable file; handles runs still in progress; reports coverage item by item. Use when the user types /precompact-review, says they are about to compact, or a context-size note says their message mentions compacting; in an unattended run, also at the first clean stopping point past the context threshold, and before ending a session whose committed code no review has covered.
+description: Full review of the work since the last review, started before compacting. The session first answers the memory question (every key detail is in a durable file), then starts two reviewers in the background, each blind to the other - a fork of itself (the author, which knows the intent) and a fresh subagent (which sees only the code) - and the user can compact and carry on at once. The fork compares the two lists (both / fresh only / author only), checks the code against the user's decisions, fixes and tests on a branch in its own worktree; the session merges that branch at its next stopping point. Runs in place, step by step, in unattended runs, without git, or where the agent can't fork. Use when the user types /precompact-review, says they are about to compact, or a context-size note says their message mentions compacting; when a background review started by this skill reports back or is waiting to be merged; in an unattended run, also at the first clean stopping point past the context threshold, and before ending a session whose committed code no review has covered.
 ---
 
 # Pre-compaction review
 
 Two standing questions. Answer both, fully. They are the point of this skill:
 
-> Review your work since the last compaction for any gaps glossed over while
+> Review your work since the last review for any gaps glossed over while
 > writing the code: security and stability, maintainability, and performance.
 
 > Review your context since the last compaction for any key details that are not
@@ -16,31 +16,44 @@ Two standing questions. Answer both, fully. They are the point of this skill:
 
 This runs late in long sessions, when attention is thinnest. Do not shorten it
 because the context is large. Anything you cannot cover is marked "not checked" with
-the reason; never skip it silently. Stop building while this runs.
+the reason; never skip it silently.
 
-No one present (a scheduled task, or a relay of sessions run one after another)?
-Follow "Unattended runs" at the end: it changes when the review runs, where its
-decisions and report go, and how the session ends.
+Two reviewers, because each is blind to something different. The **author** knows why
+each choice was made and what the user decided, but shares its own assumptions and reads
+what it meant to write. The **fresh reviewer** sees only the code: it catches unclear
+code, duplication and security or stability gaps, but it cannot know intent. Both use
+the same checklist, **each blind to the other's findings**, so the two lists can be
+compared: what both found, what only one found. Tallied over many reviews, that
+comparison shows what each reviewer adds.
 
-Two reviewers, because each is blind to something different. The **author** (this
-session) knows why each choice was made and what the user decided, but shares its own
-assumptions and reads what it meant to write. The **fresh subagent** sees only the
-code: it catches unclear code, duplication and security or stability gaps, but it
-cannot know intent. Both review against the same checklist, **each blind to the
-other's findings**, so the two lists can be compared: what both found, what only one
-found. Tallied over many reviews, that comparison shows what each reviewer adds.
+## Which way to run it
 
-The order makes the blindness structural rather than a matter of discipline: the
-author writes its list **before the subagent exists**, so the author cannot have seen
-the subagent's report, and the subagent is never shown the author's list.
+- **In the background** (the default when the user is present): only part 1 holds the
+  user up. A fork of this session, which keeps the whole conversation even after this
+  session compacts, is the author. Follow parts 1, 2 and 3.
+- **In place** (this session does everything, and building stops meanwhile): in an
+  unattended run, in a folder without git, when the agent can't start a fork, or when
+  the user asks for it. Follow "In place" near the end, and "Unattended runs" if no one
+  is present.
 
-## 1. Inventory (main session)
+| Part | Who | When |
+|---|---|---|
+| 1. Memory, setup, start | this session | before compaction |
+| 2. The review | the fork (author) and the fresh reviewer | in the background |
+| 3. Merge | this session, compacted or not | its next clean stopping point |
 
-Scope: since the last compaction, or since the session start if there was none.
+**One review at a time.** If one is still open when this skill is called again, merge it
+first (part 3) if it has ended. If it hasn't, do steps 1-3 only and say so: the new work
+is covered by the next review, because the last-reviewed mark (step 1) hasn't moved.
 
-- Files changed: `git status`, `git diff` and `git log` in git repositories. For
-  folders without git, list them from the conversation; no other record exists.
-- Decisions the user made, measurements that justified a rule, tests run and not
+# Part 1: before compaction (this session)
+
+## 1. Inventory
+
+- **Files changed** since the last review: from the commit marked by the local git tag
+  `last-reviewed` to now. No tag yet: since the last compaction, or the session's start.
+  For folders without git, list them from the conversation; no other record exists.
+- **Decisions** the user made, measurements that justified a rule, tests run and not
   run, anything promised and not done, anything temporary (workarounds, debug flags,
   hardcoded values, prints left on).
 - **Runs in progress** (tests, research code, probes still running): for each, the
@@ -48,7 +61,100 @@ Scope: since the last compaction, or since the session start if there was none.
 
 Every later step works from this list.
 
-## 2. The checklist (both reviewers)
+## 2. Memory gaps
+
+Only this session does this, and it can't wait: chat is lost at compaction; files are
+not. Walk the conversation since the last compaction. For each inventory item, and any
+other key detail (why a decision went the way it did, a measurement, a dead end ruled
+out, how to resume), find its durable home and check that it is there: the project's
+handoff notes, open-items list or decisions log; the README for behaviour; the agent's
+memory only for facts that span projects or sessions. Write whatever is missing.
+
+This is about the conversation, not the code. A code defect you notice here stays out of
+the project's files, where the fresh reviewer could read it: say it in chat, and the
+fork, which inherits this conversation, puts it on the author's list.
+
+## 3. Runs in progress
+
+Compacting before a run finishes is fine, and often the best use of the wait, if the
+run survives the summary. For each run in progress:
+
+- **Write its prediction now**, before any result exists: the expected result, why,
+  and what result would prove it wrong, in the project's predictions log (or its
+  handoff notes if it keeps none). After compaction, an unwritten prediction gets
+  reconstructed from the result, which proves nothing.
+- **Write how to pick it up**: command, output location, expected finish, what to
+  check. Put it in a durable file.
+- **Mark every item that depends on it "pending run"** in the coverage table. A run
+  that started, or shows no errors so far, has not passed.
+
+When the results arrive (usually after compaction), compare them against the written
+predictions, mark HIT or MISS, and close or reopen the "pending run" items.
+
+## 4. Set up the review's own copy
+
+1. **Commit the work**, by the project's rules. The review reads commits, so anything
+   uncommitted is not covered. If you may not commit, run in place.
+2. **Make a git worktree** at that commit, on a new branch `review/<date-time>`, in a
+   new folder **beside** the project (so relative paths to sibling folders still work).
+   A branch alone is not enough: switching branches would swap files under the user.
+   Several repositories changed: one worktree each, in the same review.
+3. **Make two new folders outside the project and the worktree:**
+   - the **handover folder**: the fresh reviewer's brief (`fresh-brief.md`), its report
+     (`fresh.md`), and later the final `report.md`;
+   - the **author's folder**: the author's list. Never name this folder to the fresh
+     reviewer.
+4. **Write a "Review open" note** in the project's open-items list (or handoff notes):
+   the commit reviewed, the branch, the worktree, both folders, both agents' ids (once
+   they are started), and "when it ends, do part 3 of precompact-review". The compacted
+   session works from this note.
+
+Files git ignores (private notes, build output, third-party checkouts) are not in the
+worktree. Name the ones the reviewers need in their briefs, to be read where they are,
+never edited.
+
+## 5. Start both reviewers, then hand back
+
+Start both from this session, in the background, one right after the other. Neither
+starts the other.
+
+**The fresh reviewer:** a new **general-purpose** subagent, at **high effort** (set it
+when you start it). Never a fork: a fork inherits this conversation, reasons included.
+Its brief holds only:
+- the worktree, how to see the changes (the git command and commit range), where the
+  project's conventions live, and the checklist of step 6 word for word;
+- read only: it changes no project file, and builds only in folders of its own;
+- report every file with a status, and each finding as one line (file and place,
+  checklist area, what is wrong), numbered F1, F2...;
+- before a heavy build or test, wait while a file named `hold` is in the handover folder,
+  and keep a file `busy-1` there while it runs;
+- write the report to `fresh.md`, with `END OF REPORT` as the last line, written last.
+
+Leave out the reasons behind the choices (what it can't understand from the code and
+docs alone is itself a finding), and any mention that another review exists. If the
+change is large, split it across several, each with its own report file.
+
+**The author:** a **fork** of this session. Tell it: you are the author; do part 2; the
+worktree, both folders and the fresh report's file name(s); which shared things to stay
+off (build folders, ports, a running app); which project checks must wait for part 3.
+
+Then tell the user, in a few lines: what is being reviewed, that every key detail is in
+a file, and that **a bare `/compact` is safe now**. Don't write a tailored
+`/compact <instructions>` line: it only repeats what the files already hold, and its
+benefit has never been measured. If, after compactions, the user finds themselves
+re-explaining things, that is the evidence to reconsider.
+
+Carry on with new work when the user says so. Before a playtest, a timing run or
+anything else the review's tests would disturb, create an empty file `hold` in the
+handover folder and wait until no `busy-...` file is there; delete `hold` afterwards.
+
+# Part 2: the review (the fork, as author)
+
+You work only in the worktree, the two folders and the review tally. The project's own
+folder belongs to the session that is still building: never edit, commit or switch
+branches there. Finish the whole part yourself; no one will answer a question.
+
+## 6. The checklist (both reviewers)
 
 - **Security / stability**: untrusted input handled, secrets not exposed, errors
   handled rather than swallowed, a failure leaves a safe state, resources cleaned
@@ -72,172 +178,189 @@ Every later step works from this list.
 - **Performance**: measured cost where it matters (time it, don't guess), and
   obvious waste.
 
-## 3. Question 1, code gaps: author's pass first
+## 7. The author's pass
 
-Before starting any subagent, review the changed files against the checklist
-yourself. Read the actual diff again; don't review from memory of writing it. Write
-each finding as one line (file and place, checklist area, what is wrong), numbered
-A1, A2..., **in chat**.
+Review the changed files against the checklist. Read the actual diff again; don't review
+from memory of writing it. Write each finding as one line (file and place, checklist
+area, what is wrong), numbered A1, A2..., into a file in the author's folder.
 
-- **Keep the list out of the project** until the subagent has reported: not in
-  open items, the handoff, a plan, or a scratch file inside the project folder. The
-  subagent reads the project, so anything written there could reach it.
-- **The list is closed once written.** Something you notice only after reading the
-  subagent's report is not added as an author finding (it would be anchored); record
-  it as "author, after" and leave it out of the comparison counts.
+**Close the list before you open anything the fresh reviewer wrote**: finish it, end the
+file with `LIST CLOSED` and the time, and only then go on. Something you notice only
+after reading the fresh report is not added as an author finding (it would be anchored);
+record it as "author, after" and leave it out of the comparison counts.
 
-## 4. Fresh subagent (after the author's list is written)
+## 8. Collect the fresh report
 
-Then hand the changed-file list to a **general-purpose** subagent, in the background,
-at **high effort** (set its effort to high when you start it). The author
-keeps the session's own effort: changing a session's effort reloads its whole context.
-Never use a fork: a fork inherits this conversation, including your list and your
-reasons. The subagent starts with an empty context, so it reviews with the discipline
-a long session may have lost.
+The two reviewers meet in a file, so the session that started them takes no part. Wait
+until `fresh.md` ends with `END OF REPORT`, with one blocking wait command rather than
+repeated looks. **Change nothing in the worktree until then**: the fresh reviewer is
+still reading it.
 
-Its brief holds only: the files, how to see their changes (the git command, or the
-before/after recorded for non-git files), where the project's conventions live, and
-the checklist from step 2 word for word. Leave out the reasons behind the choices
-(what it can't understand from the code and docs alone is itself a finding), and
-leave out any mention of your findings or that another review exists. Tell it to
-report every file with a status, and each finding as one line in the same form as
-yours. Split the work across several subagents if the change is large.
+If no complete report has come 45 minutes after your list was closed, go on without it,
+count the review as **not passed**, and say so in the report.
 
-Do step 6 (memory gaps) while it runs.
+## 9. Match, sort, then check intent
 
-## 5. Match, sort, then check intent
-
-**Match the two lists.** Number the subagent's findings F1, F2... Two findings match
-when they name the same defect at the same place, even in different words. Give each
-finding one **Found by**: both, fresh only, or author only.
+**Match the two lists.** Two findings match when they name the same defect at the same
+place, even in different words. Give each finding one **Found by**: both, fresh only, or
+author only.
 
 **Sort every finding**, from either list, after checking it against the code, into
 one kind:
 
-- **Real**: a defect. Fix it or log it (step 7).
+- **Real**: a defect. Fix it or log it (step 10).
 - **Deliberate but undocumented**: the choice was intended, but the reason lives only
-  in this conversation. Write the reason where the next reader will meet it (a code
+  in the conversation. Write the reason where the next reader will meet it (a code
   comment at the spot, or the project's handoff notes), so the next reviewer or
   maintainer doesn't trip on it.
 - **False alarm**: the reason is already written down and the reviewer missed it, or
   the code is fine. Say where, or why.
 
-Be as strict with your own list as with the subagent's: an author finding that turns
-out to be a false alarm counts as one.
+Be as strict with your own list as with the other: an author finding that turns out to
+be a false alarm counts as one.
 
 **Then check intent**, which only the author can do: for each decision the user made
 (from the inventory), confirm the code does what was decided. Also look for anything
 the user stated in chat as a rule or constraint that the code breaks. Intent findings
-are counted on their own, not as "author only": the subagent was never given what it
-needs to find them.
+are counted on their own, not as "author only": the fresh reviewer was never given what
+it needs to find them.
 
-## 6. Question 2, memory gaps: main session
+## 10. Fix, log, or hand over
 
-Only this session has the conversation, so this part stays here. Walk the
-conversation since the last compaction. For each inventory item, and any other key
-detail (why a decision went the way it did, a measurement, a dead end ruled out, how
-to resume), find its durable home and check that it is there: the project's handoff
-notes, open-items list or decisions log; the README for behaviour; the agent's memory
-only for facts that span projects or sessions. Write whatever is missing. Chat is
-lost at compaction; files are not.
-
-While the subagent is still running, don't write anything from your step 3 list into
-the project (see step 3); the memory-gap writes are about the conversation, not the
-review findings.
-
-## 7. Fix or log
-
-Make small fixes now and verify them by the project's rules (compile, run tests).
-Anything bigger goes on the project's open-items list and is not started.
+- **Fix** small defects now, on the review branch, and commit them there by the
+  project's rules.
+- **Hand over as a decision** anything that changes how the product behaves, a save
+  format, a network or programming interface, a version number, or a choice the user
+  made. Write it as a short card in the report: the question, the options, the measured
+  facts, what each option costs.
+- **Log** anything bigger. Files that git ignores, and files outside the repository, are
+  not yours to edit: put the exact lines to add, and where, in the report.
 
 **Never edit code, data or config that a run in progress uses.** Log the finding
-instead and fix it after the run ends; otherwise nobody can tell which version
-produced the results.
+instead; otherwise nobody can tell which version produced the results.
 
-## 8. Runs in progress
+## 11. Test on the latest main
 
-Compacting before a run finishes is fine, and often the best use of the wait, if the
-run survives the summary. For each run in progress:
+Bring the main branch's newest commit into the review branch, resolve any conflict (you
+know what both sides meant), and run the project's tests on the combination.
 
-- **Write its prediction now**, before any result exists: the expected result, why,
-  and what result would prove it wrong, in the project's predictions log (or its
-  handoff notes if it keeps none). After compaction, an unwritten prediction gets
-  reconstructed from the result, which proves nothing.
-- **Write how to pick it up**: command, output location, expected finish, what to
-  check. Put it in a durable file.
-- **Mark every item that depends on it "pending run"** in the coverage table. A run
-  that started, or shows no errors so far, has not passed.
+- Before each heavy run, wait while a `hold` file is in the handover folder; then keep a
+  file `busy-2` there while the run lasts, and remove it even if the run fails.
+- Use build folders and ports of your own.
+- Checks that need the user's screen, a quiet machine or the running app are not run
+  here. List them in the report as "to run at the merge".
 
-When the results arrive (usually after compaction), compare them against the written
-predictions, mark HIT or MISS, and close or reopen the "pending run" items.
+**The review passes when** both reviewers' lists are complete, every finding is fixed,
+logged or handed over as a decision, and the tests pass on that combination. Otherwise it
+has not passed: say what is missing.
 
-## 9. Report and tally
+## 12. Report and tally
 
-Decisions first: what needs the user's call. Then a coverage table listing every
-changed file and every inventory item with:
+Write `report.md` in the handover folder, and return a short version of it:
 
-- **Status**: OK, fixed, logged (where), written (where), pending run, or not checked
-  (why).
-- **Found by**: both, fresh only, author only, intent (author), or author, after,
-  with the finding ids, and the kind (real / deliberate but undocumented / false
-  alarm).
-
-Then the **comparison** in a few lines: the counts by Found by and kind, and the
-notable cases, namely a real defect only one reviewer caught and what kind it was
-(intent, security, a copied block...). Then what was not verified.
+1. **Passed or not passed**, the review branch's last commit, and the main commit it was
+   tested with.
+2. **Decisions** for the user.
+3. **At the merge:** checks still to run, and lines to add to private files.
+4. **Coverage**: a table of every changed file and every inventory item with its
+   **status** (OK, fixed, logged (where), handed over, pending run, or not checked (why))
+   and **found by** (both, fresh only, author only, intent, or author, after), with the
+   finding ids and the kind (real / deliberate but undocumented / false alarm).
+5. **Comparison**, a few lines: the counts by found-by and kind, and the notable cases,
+   namely a real defect only one reviewer caught and what kind it was (intent, security,
+   a copied block...). Then what was not verified.
 
 **Append one row to the review tally**, `review-tally.md` in the agent's user folder
-(for Claude Code, its folder in the user's home directory), so it builds up across
-projects. If
-the file doesn't exist, create it with this header:
+(for Claude Code, its folder in the user's home directory) unless your instructions name
+another place, so it builds up across projects. If the file doesn't exist, create it
+with this header:
 
 ```markdown
 # Review tally: fresh subagent vs author
 
 One row per /precompact-review. Counts are of real findings unless marked FA.
-Blind: "no" if the author's list reached the subagent (keep the row, leave it out
-of the comparison). Intent: real findings from the author's intent check. Undoc:
-deliberate but undocumented choices. FA: false alarms. Notable: a real defect only
-one reviewer caught, and its kind.
+Blind: "no" if either list reached the other reviewer before it was closed (keep the
+row, leave it out of the comparison). Intent: real findings from the author's intent
+check. Undoc: deliberate but undocumented choices. FA: false alarms. Notable: a real
+defect only one reviewer caught, and its kind.
 
 | Date | Project | Blind | Both | Fresh only | Author only | Intent | Undoc | FA fresh | FA author | Notable |
 |---|---|---|---|---|---|---|---|---|---|---|
 ```
 
-The tally is the one place the comparison builds up across reviews; the coverage
-table itself stays in chat.
+The tally is the one place the comparison builds up across reviews.
 
-Last, confirm that everything the next context needs is in a durable file, so a bare
-`/compact` is enough, and say so. Don't write a tailored `/compact <instructions>`
-line: it only repeats what the files already hold, and its benefit has never been
-measured. If, after compactions, the user finds themselves re-explaining things, that
-is the evidence to reconsider.
+# Part 3: the merge (the building session)
 
-## Unattended runs
+When the fork reports back, finish the step you are on. A notice that only the fresh
+reviewer has ended needs nothing from you unless it failed. Then, at the next clean
+stopping point, with the work committed:
+
+1. Read `report.md` and the review branch's diff. The report is a claim; the diff is
+   what gets merged.
+2. **Passed:** merge the review branch. If the main branch moved after the commit the
+   review was tested with, run the tests that cover what both sides touched. Run the
+   checks listed "to run at the merge", and add the lines for private files. If a check
+   fails, fix it or take the merge back before going on.
+3. Move the `last-reviewed` tag to **the commit that was reviewed**, not to the merge:
+   the review's own fixes and the work done meanwhile belong to the next review.
+4. Remove the worktree, then the branch (with the safe delete, which refuses if it isn't
+   merged), then the "Review open" note, and the two folders once everything in them has
+   a home.
+5. Tell the user: decisions first, then a short table of the findings and what was not
+   verified.
+
+**Not passed:** merge nothing. Tell the user what is missing, and finish it or ask.
+
+**While a review is open or not passed, nothing is pushed, released or exported.** If the
+user asks for that, say that a review is open first.
+
+**If an agent died** (the app closed, an error): the note, the briefs and the folders are
+on disk. Resume the agent by its id if you can. Otherwise start a new fresh reviewer from
+`fresh-brief.md`. The author can't be replaced once this session has compacted: if its
+list was closed, carry on from step 8 yourself; if not, sort the fresh findings yourself,
+and record that there was no author's list (tally: Blind "no").
+
+# In place
+
+This session is the author and does every step itself. Stop building while it runs. The
+steps above hold, with these changes:
+
+- **Order:** step 1, the checklist (6), the author's pass (7), then the fresh reviewer,
+  then memory gaps and runs in progress (2, 3) while it works, then 9, 10, the tests, and
+  12.
+- **Blindness comes from the order:** write the author's list, in chat, **before the
+  fresh reviewer exists**, and keep it out of the project's files until that reviewer has
+  reported. Its report comes back to you directly; no handover file is needed.
+- **No worktree and no merge:** the fresh reviewer reads the project itself (for a folder
+  without git, give it the before and after you recorded), and you fix there.
+- **The report goes in chat,** decisions first. Then move the `last-reviewed` tag to the
+  commit that was reviewed, confirm that everything the next context needs is in a
+  durable file, and say that a bare `/compact` is enough.
+
+# Unattended runs
 
 A run is unattended when its prompt or the project's instructions say so: no one will
 read the chat or answer a question until later. Without that, assume the user is
-there. In an unattended run, the steps above hold, with these changes:
+there. An unattended run reviews **in place**, with these further changes:
 
 - **When to run it.** No one will type `/precompact-review`, so run it yourself, in
   full: when the context passes the threshold in your instructions at a clean stopping
   point (a finished, verified step, not the middle of a change), and before the session
-  ends if it committed code that no review in this session has covered, whatever the
-  context size.
+  ends if it committed code that no review has covered, whatever the context size.
 - **End the session instead of compacting.** After the review, write where the work
   stands into the project's handoff notes, commit locally, and end the session. The
-  next session starts fresh from the files alone, which also tests whether step 6
+  next session starts fresh from the files alone, which also tests whether step 2
   left anything out. A compaction would summarise with no one there to check the
   summary.
 - **Decisions go to a file, not to chat.** Write each decision the user must make as a
-  short card (the question, the options, the measured facts, what each option would
-  cost) in the file the user reads for them (the project's open items, or a decisions
-  file named in its instructions), then carry on with work that doesn't depend on it.
-  Never wait for an answer.
+  card (step 10) in the file the user reads for them (the project's open items, or a
+  decisions file named in its instructions), then carry on with work that doesn't depend
+  on it. Never wait for an answer.
 - **The report goes to a file too.** Put the coverage table and the comparison in the
   session's log or the handoff notes; no one reads the chat. Append the tally row as
   usual.
-- **Fix only what needs no decision.** Small fixes as in step 7. Anything that changes
-  scope, deletes data, or reverses a choice the user made becomes a card.
+- **Fix only what needs no decision,** as in step 10. Anything that changes scope,
+  deletes data, or reverses a choice the user made becomes a card.
 - **Write to the project, not to the agent's own memory.** The user reviews the
   project's files; memory written in an unattended run goes unseen.

@@ -38,7 +38,7 @@ policy check rejects it. Saying that the skill starts a subagent passed the chec
 1. **One home per rule.** The procedure lives only in `SKILL.md`; the context threshold
    only in the instructions snippet in `context-check.md`. The README summarises and
    links; it never restates them in full.
-2. **The checklist is the deliberate exception.** The maintainability list in step 2 of
+2. **The checklist is the deliberate exception.** The maintainability list in step 6 of
    `SKILL.md` is meant to be copied into the user's global instructions too, because a
    pointer to it gets skipped at review time. Keep the copy in the skill.
 3. **Evidence before changes.** A change to the procedure says what observation

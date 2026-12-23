@@ -12,9 +12,9 @@ deliberate:
 1. **Two standing questions.** What gaps were glossed over in the code (security and
    stability, maintainability, performance)? And what key details live only in the
    conversation, and would be lost at compaction?
-2. **Two blind reviewers.** The author (the session itself) writes its findings first.
-   Only then does a fresh subagent, which never sees that list or the conversation,
-   review the same changes against the same checklist.
+2. **Two blind reviewers.** The author (a fork of the session, which keeps the whole
+   conversation) and a fresh subagent (which sees only the code) review the same changes
+   against the same checklist. Neither sees the other's list before its own is closed.
 3. **A comparison.** The findings are matched (both, fresh only, author only), checked
    against the code, and sorted into real defects, deliberate choices whose reason was
    never written down, and false alarms. The author also checks the code against the
@@ -22,9 +22,15 @@ deliberate:
 4. **Durable files.** Every key detail goes into the project's files before compaction,
    so a bare `/compact` loses nothing. Runs still in progress get their predictions
    written before any result exists.
-5. **A running tally**, one row per review, so you can see over time what each reviewer
+5. **In the background.** Only the memory check and the setup hold you up. Then you can
+   compact and carry on: the reviewers work on a branch in a git worktree of their own,
+   and the session merges their fixes at its next stopping point, if the review passed.
+   New in 0.2.0 and not yet tried on a real review
+   ([why it changed](EVIDENCE.md#changes-since-the-14-reviews)). Without git, or in a
+   session that can't fork, the review runs in place, as before.
+6. **A running tally**, one row per review, so you can see over time what each reviewer
    adds.
-6. **Unattended runs.** In scheduled tasks or relays of sessions, where no one is there
+7. **Unattended runs.** In scheduled tasks or relays of sessions, where no one is there
    to answer, the session runs the review itself at a clean stopping point, writes its
    decisions as cards to a file instead of asking, and ends instead of compacting, so
    the next session starts fresh from the files. Say in the prompt that the run is

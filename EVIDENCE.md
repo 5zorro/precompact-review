@@ -9,7 +9,7 @@ app; one on a Claude configuration kit and the
 [slow-thinking](https://github.com/5zorro/slow-thinking) rules. Every review kept the
 blind order: the author's list was written before the subagent started.
 
-Each review added one row to the tally (see step 9 of the skill). Everything below is
+Each review added one row to the tally (see step 12 of the skill). Everything below is
 counted from those rows. It is one user, one model, one week: read it as a case study,
 not a benchmark.
 
@@ -56,6 +56,26 @@ and about 6 ms a frame), and found harmless.
 A further 12 findings were deliberate choices whose reason lived only in the
 conversation. They were written down where the next reader meets them.
 
+## Changes since the 14 reviews
+
+**0.2.0 (2026-12-22): the review moved to the background.** What prompted it: in one
+project, four reviews in a row kept the user waiting 17 to 26 minutes each (measured from
+the session's transcript). The fresh reviewer took 6 to 10 minutes of that; sorting,
+fixing, testing and committing took 11 to 14. The user asked for a review that doesn't
+stop development.
+
+Untested so far, so read these as a design, not a result:
+- that a fork carries on through its parent session's compaction (Claude Code's docs say
+  subagent transcripts are kept apart from it, not that this was tested);
+- that the two reviewers can meet in a file without the parent session;
+- how long the user now waits (estimate: about 5 minutes).
+
+What the change gives up: blindness used to follow from the order alone (the author's
+list existed before the fresh reviewer did). In the background the two run side by side,
+so it rests on separate contexts, a folder the fresh reviewer isn't told of, and the
+author closing its list before opening the fresh report. All 14 reviews counted above
+ran the old way, now called "in place".
+
 ## What is not shown
 
 - **Who judged.** The author sorted every finding, its own included, into real, false
@@ -63,7 +83,7 @@ conversation. They were written down where the next reader meets them.
   other's, but the sorting was not checked by a third party.
 - **Effort.** The subagent ran at high effort from 2026-11-28; earlier reviews used
   the default. The rows are too few to compare the two.
-- **Cost.** Neither the tokens nor the time a review takes were measured.
+- **Cost.** Neither the tokens nor the time a review takes were measured in these 14.
 - **Missed defects.** Only defects that one of the two reviewers found are counted.
   How many neither found is unknown; planting known defects in a copy of a real change
   would measure it.

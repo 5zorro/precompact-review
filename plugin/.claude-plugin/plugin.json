@@ -1,8 +1,8 @@
 {
   "name": "precompact-review",
   "displayName": "Pre-compaction review",
-  "version": "0.1.3",
-  "description": "A review to run before a long session compacts: the session lists the gaps in its own work first, then a fresh subagent reviews the same changes blind; the two lists are compared, and every key detail is written to durable files.",
+  "version": "0.2.0",
+  "description": "A review to run before a long session compacts: every key detail is written to durable files, then a fork of the session and a fresh subagent review the same changes in the background, each blind to the other; the two lists are compared, and the fixes are merged at the next stopping point.",
   "author": {
     "name": "5zorro"
   },

@@ -7,10 +7,13 @@ the review deliberate.
 - **Two standing questions:** what gaps were glossed over in the work (security and
   stability, maintainability, performance), and which key details live only in the
   conversation and would be lost at compaction.
-- **Two blind reviewers:** the session writes its own findings first; only then does a
-  fresh subagent, which never sees that list, review the same changes against the same
-  checklist. The two lists are matched, checked against the code, and sorted into real
+- **Two blind reviewers:** a fork of the session, which knows what was meant, and a
+  fresh subagent, which sees only the code, review the same changes against the same
+  checklist. Neither sees the other's list before its own is closed. The two lists are matched, checked against the code, and sorted into real
   defects, undocumented deliberate choices, and false alarms.
+- **In the background:** once the memory check is done you can compact and carry on. The
+  reviewers work in a git worktree of their own, and the session merges their fixes at
+  its next stopping point. Without git, the review runs in place.
 - **Durable files:** every key detail goes into the project's files before compaction,
   and a running tally shows over time what each reviewer adds.
 
@@ -20,9 +23,13 @@ you are about to compact, or just say so in a message.
 ## What it sends and stores
 
 - Nothing leaves your machine except through your own Claude session: the review runs
-  in that session, plus one fresh subagent it starts there.
+  in that session and in the subagents it starts there: a fork, which carries the whole
+  conversation, and a fresh one. Both count toward your usage.
 - It writes to your project's own files (fixes, open items, handoff notes) and appends
   one row per review to a tally file, `review-tally.md` in your Claude user folder.
+- In a git repository it commits your work before the review, adds a temporary branch, a
+  worktree folder beside the project and two scratch folders, removes them after the
+  merge, and keeps one local tag, `last-reviewed`.
 
 The evidence from 14 reviews and other ways to set it up are on the project's own page.
 
