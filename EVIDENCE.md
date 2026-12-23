@@ -76,7 +76,8 @@ compact in the middle):
 
 A second run (the same evening; the game's stall recorder and the fixes from the first):
 - the user compacted about two minutes after the author's fork started, and the fork
-  carried on: it finished its list, met the fresh report in the file, fixed and tested;
+  carried on: it finished its list, met the fresh report in the file, fixed and tested, and
+  its report reached the compacted session, which had begun new work and merged it;
 - the private notes copied for the fresh reviewer held the reasons for the choices and
   defects already known, so it was less blind than meant. Since then only the notes the
   changed files point to are copied.
