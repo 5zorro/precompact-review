@@ -154,11 +154,10 @@ off (build folders, ports, a running app); which project checks must wait for pa
 
 Then tell the user, in a few lines: what is being reviewed, that every key detail is in
 a file, that **a bare `/compact` is safe now**, and that the app should stay open until
-the review reports, because closing it should end both reviewers (expected, not
-tried). Don't write a tailored
-`/compact <instructions>` line: it only repeats what the files already hold, and its
-benefit has never been measured. If, after compactions, the user finds themselves
-re-explaining things, that is the evidence to reconsider.
+the review reports, because closing it will probably end both reviewers (not tried).
+Don't write a tailored `/compact <instructions>` line: it only repeats what the files
+already hold, and its benefit has never been measured. If, after compactions, the user
+finds themselves re-explaining things, that is the evidence to reconsider.
 
 Carry on with new work when the user says so. Before a playtest, a timing run or
 anything else the review's tests would disturb, create an empty file `hold` in the
@@ -294,8 +293,7 @@ Write `report.md` in the handover folder, and return a short version of it:
    namely a real defect only one reviewer caught and what kind it was (intent, security,
    a copied block...). Then what was not verified.
 
-**Append one row to the review tally** (its Notable column also names the private notes the
-fresh reviewer was given), `review-tally.md` in the agent's user folder
+**Append one row to the review tally**, `review-tally.md` in the agent's user folder
 (for Claude Code, its folder in the user's home directory) unless your instructions name
 another place, so it builds up across projects. If the file doesn't exist, create it
 with this header:
@@ -316,7 +314,8 @@ private notes the fresh reviewer was given.
 
 A review that did not pass gets its row too, with "not passed" in Notable; whoever
 finishes it corrects that row instead of adding one. The tally is the one place the
-comparison builds up across reviews.
+comparison builds up across reviews. In an older tally, whose header may not say so:
+Notable also names the private notes the fresh reviewer was given.
 
 # Part 3: the merge (the building session)
 
@@ -340,8 +339,9 @@ stopping point, with the work committed:
 
 **Not passed:** merge nothing. Tell the user what is missing, and finish it or ask. If it
 is given up, still do point 4, since the worktree and the folders hold copies of private
-notes; its branch isn't merged, so the safe delete refuses: ask the user whether to keep it
-or drop its fixes with a forced delete.
+notes. Its branch isn't merged, so the safe delete refuses: ask the user whether to keep it
+(then write its name and what it holds in the open-items list) or drop its fixes with a
+forced delete. The `last-reviewed` tag stays where it was: the next review covers the work.
 
 **While a review is open or not passed, nothing is pushed, released or exported.** If the
 user asks for that, say that a review is open first.
