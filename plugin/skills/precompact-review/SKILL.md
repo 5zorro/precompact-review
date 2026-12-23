@@ -345,7 +345,7 @@ forced delete. The `last-reviewed` tag stays where it was: the next review cover
 
 **While a review is open or not passed, nothing is pushed, released or exported.** If the
 user asks for that, say that a review is open first. Giving a review up ends this: then say what
-no review has covered, and the user decides.
+no review has covered, and the user decides whether to push, release or export it all the same.
 
 **If an agent died** (the app closed, an error): the note, the briefs and the folders are
 on disk. Resume the agent by its id if you can. Otherwise start a new fresh reviewer from
