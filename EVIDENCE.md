@@ -64,7 +64,7 @@ the session's transcript). The fresh reviewer took 6 to 10 minutes of that; sort
 fixing, testing and committing took 11 to 14. The user asked for a review that doesn't
 stop development.
 
-One run so far (2026-12-22, a game's menus and this change itself; the user did not
+First run (2026-12-22, a game's menus and this change itself; the user did not
 compact in the middle):
 - the two reviewers met in a file, with no part played by the parent session;
 - memory gaps and setup took about 1 minute, the fresh reviewer 8, and everything up to
@@ -81,6 +81,13 @@ A second run (the same evening; the game's stall recorder and the fixes from the
 - the private notes copied for the fresh reviewer held the reasons for the choices and
   defects already known, so it was less blind than meant. Since then only the notes the
   changed files point to are copied.
+
+Third run (the same night; the game's settings): one of those notes was the whole log of
+predictions, 144 KB, and it gave reasons and past misses away just the same. Since then
+only the entries the changed files name are copied.
+
+On reasoning alone, with no case behind it: never copying secrets into the folders;
+asking the user to keep the app open.
 
 Still untested: the app closing during a review.
 

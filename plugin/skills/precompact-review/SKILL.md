@@ -30,8 +30,8 @@ comparison shows what each reviewer adds.
 
 - **In the background** (the default when the user is present): only part 1 holds the
   user up. A fork of this session is the author: it starts with the whole conversation
-  and has its own context, so it carries on when this session compacts. Follow parts 1, 2
-  and 3.
+  and has its own context, so this session's compaction doesn't stop it (seen, in few
+  runs). Follow parts 1, 2 and 3.
 - **In place** (this session does everything, and building stops meanwhile): in an
   unattended run, in a folder without git, when you may not commit, when the agent can't
   start a fork, or when the user asks for it. Follow "In place" near the end, and
@@ -108,10 +108,11 @@ predictions, mark HIT or MISS, and close or reopen the "pending run" items.
    - the **author's folder**: the author's list. Never name this folder to the fresh
      reviewer.
 4. **Copy what git ignores and the review needs**, since the worktree doesn't have it:
-   - into the handover folder, to read: only the private notes the changed files point to
-     (a log of measurements, say). Not the lists of open items and decisions: they hold
-     the reasons and the defects already known, and a fresh reviewer who has read them is
-     no longer fresh. Copy the notes **before** point 5, and name them in the tally row.
+   - into the handover folder, to read: from private notes, only the entries the changed
+     files name (the measurement a comment cites, say), copied out into a file of their
+     own. Never a whole log, nor the lists of open items and decisions: they hold the
+     reasons and the defects already known, and a fresh reviewer who has read them is no
+     longer fresh. Copy them **before** point 5.
    - into the worktree: build output or caches the tests need.
 
    Never copy passwords, keys or other secrets, which ignored files often hold. If a test
@@ -152,7 +153,8 @@ worktree, both folders and the fresh report's file name(s); which shared things 
 off (build folders, ports, a running app); which project checks must wait for part 3.
 
 Then tell the user, in a few lines: what is being reviewed, that every key detail is in
-a file, and that **a bare `/compact` is safe now**. Don't write a tailored
+a file, that **a bare `/compact` is safe now**, and that the app should stay open until
+the review reports, because closing it ends both reviewers. Don't write a tailored
 `/compact <instructions>` line: it only repeats what the files already hold, and its
 benefit has never been measured. If, after compactions, the user finds themselves
 re-explaining things, that is the evidence to reconsider.
@@ -303,7 +305,8 @@ One row per /precompact-review. Counts are of real findings unless marked FA.
 Blind: "no" if either list reached the other reviewer before it was closed, or if one
 list is missing (keep the row, leave it out of the comparison). Intent: real findings
 from the author's intent check. Undoc: deliberate but undocumented choices. FA: false
-alarms. Notable: a real defect only one reviewer caught, and its kind.
+alarms. Notable: a real defect only one reviewer caught, and its kind; then which
+private notes the fresh reviewer was given.
 
 | Date | Project | Blind | Both | Fresh only | Author only | Intent | Undoc | FA fresh | FA author | Notable |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -333,7 +336,8 @@ stopping point, with the work committed:
 5. Tell the user: decisions first, then a short table of the findings and what was not
    verified.
 
-**Not passed:** merge nothing. Tell the user what is missing, and finish it or ask.
+**Not passed:** merge nothing. Tell the user what is missing, and finish it or ask. If it
+is given up, still do point 4: the worktree and the folders hold copies of private notes.
 
 **While a review is open or not passed, nothing is pushed, released or exported.** If the
 user asks for that, say that a review is open first.
