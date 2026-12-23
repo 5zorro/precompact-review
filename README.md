@@ -25,8 +25,8 @@ deliberate:
 5. **In the background.** Only the memory check and the setup hold you up. Then you can
    compact and carry on: the reviewers work on a branch in a git worktree of their own,
    and the session merges their fixes at its next stopping point, if the review passed.
-   New in 0.2.0 and not yet tried on a real review
-   ([why it changed](EVIDENCE.md#changes-since-the-14-reviews)). Without git, or in a
+   New in 0.2.0 and tried once, without a compaction in the middle
+   ([why it changed, and what is still untested](EVIDENCE.md#changes-since-the-14-reviews)). Without git, or in a
    session that can't fork, the review runs in place, as before.
 6. **A running tally**, one row per review, so you can see over time what each reviewer
    adds.

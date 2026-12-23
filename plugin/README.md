@@ -9,8 +9,9 @@ the review deliberate.
   conversation and would be lost at compaction.
 - **Two blind reviewers:** a fork of the session, which knows what was meant, and a
   fresh subagent, which sees only the code, review the same changes against the same
-  checklist. Neither sees the other's list before its own is closed. The two lists are matched, checked against the code, and sorted into real
-  defects, undocumented deliberate choices, and false alarms.
+  checklist. Neither sees the other's list before its own is closed. The two lists are
+  matched, checked against the code, and sorted into real defects, undocumented
+  deliberate choices, and false alarms.
 - **In the background:** once the memory check is done you can compact and carry on. The
   reviewers work in a git worktree of their own, and the session merges their fixes at
   its next stopping point. Without git, the review runs in place.

@@ -1,6 +1,6 @@
 ---
 name: precompact-review
-description: Full review of the work since the last review, started before compacting. The session first answers the memory question (every key detail is in a durable file), then starts two reviewers in the background, each blind to the other - a fork of itself (the author, which knows the intent) and a fresh subagent (which sees only the code) - and the user can compact and carry on at once. The fork compares the two lists (both / fresh only / author only), checks the code against the user's decisions, fixes and tests on a branch in its own worktree; the session merges that branch at its next stopping point. Runs in place, step by step, in unattended runs, without git, or where the agent can't fork. Use when the user types /precompact-review, says they are about to compact, or a context-size note says their message mentions compacting; when a background review started by this skill reports back or is waiting to be merged; in an unattended run, also at the first clean stopping point past the context threshold, and before ending a session whose committed code no review has covered.
+description: Full review of the work since the last review, started before compacting. The session first writes every key detail into durable files, then starts two reviewers in the background, each blind to the other - a fork of itself (the author, who knows the intent) and a fresh subagent (who sees only the code) - so the user can compact and carry on. The fork compares the lists, checks the code against the user's decisions, and fixes and tests on a branch in its own worktree; the session merges it at its next stopping point. Runs in place in unattended runs, without git, or where the agent can't fork. Use when the user types /precompact-review, says they are about to compact, or a context-size note says their message mentions compacting; when a background review reports back or waits to be merged; in an unattended run, also at the first clean stopping point past the context threshold, and before ending a session whose committed code no review has covered.
 ---
 
 # Pre-compaction review
@@ -29,11 +29,12 @@ comparison shows what each reviewer adds.
 ## Which way to run it
 
 - **In the background** (the default when the user is present): only part 1 holds the
-  user up. A fork of this session, which keeps the whole conversation even after this
-  session compacts, is the author. Follow parts 1, 2 and 3.
+  user up. A fork of this session is the author: it starts with the whole conversation
+  and has its own context, so this session's compaction should not touch it (documented,
+  not yet seen in practice). Follow parts 1, 2 and 3.
 - **In place** (this session does everything, and building stops meanwhile): in an
-  unattended run, in a folder without git, when the agent can't start a fork, or when
-  the user asks for it. Follow "In place" near the end, and "Unattended runs" if no one
+  unattended run, in a folder without git, when you may not commit, when the agent can't
+  start a fork, or when the user asks for it. Follow "In place" near the end, and "Unattended runs" if no one
   is present.
 
 | Part | Who | When |
@@ -52,7 +53,8 @@ is covered by the next review, because the last-reviewed mark (step 1) hasn't mo
 
 - **Files changed** since the last review: from the commit marked by the local git tag
   `last-reviewed` to now. No tag yet: since the last compaction, or the session's start.
-  For folders without git, list them from the conversation; no other record exists.
+  For folders without git, list them and what changed in each from the conversation; no
+  other record exists.
 - **Decisions** the user made, measurements that justified a rule, tests run and not
   run, anything promised and not done, anything temporary (workarounds, debug flags,
   hardcoded values, prints left on).
@@ -94,24 +96,26 @@ predictions, mark HIT or MISS, and close or reopen the "pending run" items.
 ## 4. Set up the review's own copy
 
 1. **Commit the work**, by the project's rules. The review reads commits, so anything
-   uncommitted is not covered. If you may not commit, run in place.
+   uncommitted is not covered.
 2. **Make a git worktree** at that commit, on a new branch `review/<date-time>`, in a
    new folder **beside** the project (so relative paths to sibling folders still work).
    A branch alone is not enough: switching branches would swap files under the user.
    Several repositories changed: one worktree each, in the same review.
-3. **Make two new folders outside the project and the worktree:**
+3. **Make two new folders outside the project and the worktree**, somewhere a restart
+   doesn't clear if you have such a place (say where they are in the note of point 5):
    - the **handover folder**: the fresh reviewer's brief (`fresh-brief.md`), its report
      (`fresh.md`), and later the final `report.md`;
    - the **author's folder**: the author's list. Never name this folder to the fresh
      reviewer.
-4. **Write a "Review open" note** in the project's open-items list (or handoff notes):
+4. **Copy what git ignores and the review needs**, since the worktree doesn't have it:
+   private notes into the handover folder, to read; build output or caches the tests need
+   into the worktree. Copy the notes **before** point 5.
+5. **Write a "Review open" note** in the project's open-items list (or handoff notes):
    the commit reviewed, the branch, the worktree, both folders, both agents' ids (once
    they are started), and "when it ends, do part 3 of precompact-review". The compacted
-   session works from this note.
-
-Files git ignores (private notes, build output, third-party checkouts) are not in the
-worktree. Name the ones the reviewers need in their briefs, to be read where they are,
-never edited.
+   session works from this note. It names the author's folder, so the fresh reviewer must
+   not meet it: that is why it gets copies made before the note, and stays out of the
+   project's own folder.
 
 ## 5. Start both reviewers, then hand back
 
@@ -121,18 +125,21 @@ starts the other.
 **The fresh reviewer:** a new **general-purpose** subagent, at **high effort** (set it
 when you start it). Never a fork: a fork inherits this conversation, reasons included.
 Its brief holds only:
-- the worktree, how to see the changes (the git command and commit range), where the
-  project's conventions live, and the checklist of step 6 word for word;
-- read only: it changes no project file, and builds only in folders of its own;
+- the worktree and the copied notes, how to see the changes (the git command and commit
+  range), where the project's conventions live, and the checklist of step 6 word for word;
+- read only: it changes no project file, stays out of the project's own folder, and
+  builds only in folders of its own; what the checklist sends to the open-items list, it
+  lists apart in its report instead;
 - report every file with a status, and each finding as one line (file and place,
   checklist area, what is wrong), numbered F1, F2...;
 - before a heavy build or test, wait while a file named `hold` is in the handover folder,
-  and keep a file `busy-1` there while it runs;
+  and keep a file `busy-1` there while it runs, removed even if it fails;
 - write the report to `fresh.md`, with `END OF REPORT` as the last line, written last.
 
 Leave out the reasons behind the choices (what it can't understand from the code and
 docs alone is itself a finding), and any mention that another review exists. If the
-change is large, split it across several, each with its own report file.
+change is large, split it across several, each with its own report file and busy file
+(`fresh-a.md` and `busy-1a`, and so on).
 
 **The author:** a **fork** of this session. Tell it: you are the author; do part 2; the
 worktree, both folders and the fresh report's file name(s); which shared things to stay
@@ -146,13 +153,18 @@ re-explaining things, that is the evidence to reconsider.
 
 Carry on with new work when the user says so. Before a playtest, a timing run or
 anything else the review's tests would disturb, create an empty file `hold` in the
-handover folder and wait until no `busy-...` file is there; delete `hold` afterwards.
+handover folder and wait until no `busy-...` file is there; delete `hold` afterwards. A
+`busy-...` file whose agent has ended is a leftover: delete it.
 
 # Part 2: the review (the fork, as author)
 
 You work only in the worktree, the two folders and the review tally. The project's own
 folder belongs to the session that is still building: never edit, commit or switch
 branches there. Finish the whole part yourself; no one will answer a question.
+
+Your context starts as full as that session's was. Before anything else, write the
+inventory of step 1 with the user's decisions into the author's folder (`intent.md`), so
+that step 9 survives if your own context is compacted.
 
 ## 6. The checklist (both reviewers)
 
@@ -192,9 +204,11 @@ record it as "author, after" and leave it out of the comparison counts.
 ## 8. Collect the fresh report
 
 The two reviewers meet in a file, so the session that started them takes no part. Wait
-until `fresh.md` ends with `END OF REPORT`, with one blocking wait command rather than
-repeated looks. **Change nothing in the worktree until then**: the fresh reviewer is
-still reading it.
+until `fresh.md` (every report, if there are several) ends with `END OF REPORT`. Use a
+blocking wait command, and when it reaches its time limit, start the next one: shell
+commands have a limit, or move to the background after a few minutes, and ending your
+turn would end your part. **Change nothing in the worktree until then**: the fresh
+reviewer is still reading it.
 
 If no complete report has come 45 minutes after your list was closed, go on without it,
 count the review as **not passed**, and say so in the report.
@@ -241,8 +255,9 @@ instead; otherwise nobody can tell which version produced the results.
 
 ## 11. Test on the latest main
 
-Bring the main branch's newest commit into the review branch, resolve any conflict (you
-know what both sides meant), and run the project's tests on the combination.
+Bring the newest commit of the branch the work is on ("main" below; it may be a feature
+branch) into the review branch, resolve any conflict (you know what both sides meant),
+and run the project's tests on the combination.
 
 - Before each heavy run, wait while a `hold` file is in the handover folder; then keep a
   file `busy-2` there while the run lasts, and remove it even if the run fails.
@@ -279,8 +294,8 @@ with this header:
 # Review tally: fresh subagent vs author
 
 One row per /precompact-review. Counts are of real findings unless marked FA.
-Blind: "no" if either list reached the other reviewer before it was closed (keep the
-row, leave it out of the comparison). Intent: real findings from the author's intent
+Blind: "no" if either list reached the other reviewer before it was closed, or if one
+list is missing (keep the row, leave it out of the comparison). Intent: real findings from the author's intent
 check. Undoc: deliberate but undocumented choices. FA: false alarms. Notable: a real
 defect only one reviewer caught, and its kind.
 
@@ -288,7 +303,9 @@ defect only one reviewer caught, and its kind.
 |---|---|---|---|---|---|---|---|---|---|---|
 ```
 
-The tally is the one place the comparison builds up across reviews.
+A review that did not pass gets its row too, with "not passed" in Notable; whoever
+finishes it corrects that row instead of adding one. The tally is the one place the
+comparison builds up across reviews.
 
 # Part 3: the merge (the building session)
 
@@ -326,16 +343,16 @@ and record that there was no author's list (tally: Blind "no").
 This session is the author and does every step itself. Stop building while it runs. The
 steps above hold, with these changes:
 
-- **Order:** step 1, the checklist (6), the author's pass (7), then the fresh reviewer,
-  then memory gaps and runs in progress (2, 3) while it works, then 9, 10, the tests, and
-  12.
+- **Order:** step 1, commit if you may, the checklist (6), the author's pass (7), then the
+  fresh reviewer, then memory gaps and runs in progress (2, 3) while it works, then 9, 10,
+  the tests, and 12.
 - **Blindness comes from the order:** write the author's list, in chat, **before the
   fresh reviewer exists**, and keep it out of the project's files until that reviewer has
   reported. Its report comes back to you directly; no handover file is needed.
 - **No worktree and no merge:** the fresh reviewer reads the project itself (for a folder
-  without git, give it the before and after you recorded), and you fix there.
-- **The report goes in chat,** decisions first. Then move the `last-reviewed` tag to the
-  commit that was reviewed, confirm that everything the next context needs is in a
+  without git, give it your list from step 1 of what changed), and you fix there.
+- **The report goes in chat,** decisions first. Then, if the work was committed, move the
+  `last-reviewed` tag to the commit that was reviewed. Confirm that everything the next context needs is in a
   durable file, and say that a bare `/compact` is enough.
 
 # Unattended runs

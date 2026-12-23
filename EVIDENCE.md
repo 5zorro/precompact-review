@@ -64,11 +64,19 @@ the session's transcript). The fresh reviewer took 6 to 10 minutes of that; sort
 fixing, testing and committing took 11 to 14. The user asked for a review that doesn't
 stop development.
 
-Untested so far, so read these as a design, not a result:
-- that a fork carries on through its parent session's compaction (Claude Code's docs say
-  subagent transcripts are kept apart from it, not that this was tested);
-- that the two reviewers can meet in a file without the parent session;
-- how long the user now waits (estimate: about 5 minutes).
+One run so far (2026-12-22, a game's menus and this change itself; the user did not
+compact in the middle):
+- the two reviewers met in a file, with no part played by the parent session;
+- memory gaps and setup took about 1 minute, the fresh reviewer 8, and everything up to
+  the author's report about 20;
+- it showed two flaws in 0.2.0 as first written, fixed before the merge: the note for the
+  compacted session, which names the author's folder, sat where the fresh reviewer reads,
+  and one wait command can't last as long as a review;
+- the fresh reviewer knew the method, because its instructions were part of the change.
+
+Still untested, so read it as a design, not a result: that a fork carries on through its
+parent session's compaction. Claude Code's docs say subagent transcripts are kept apart
+from it, not that this was tested.
 
 What the change gives up: blindness used to follow from the order alone (the author's
 list existed before the fresh reviewer did). In the background the two run side by side,
