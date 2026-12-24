@@ -46,6 +46,8 @@ comparison shows what each reviewer adds.
 **One review at a time.** If one is still open when this skill is called again, merge it
 first (part 3) if it has ended. If it hasn't, do steps 1-3 only and say so: the new work
 is covered by the next review, because the last-reviewed mark (step 1) hasn't moved.
+An unattended run that finds another session's review open does neither: see "Unattended
+runs".
 
 # Part 1: before compaction (this session)
 
@@ -380,6 +382,12 @@ there. An unattended run reviews **in place**, with these further changes:
   full: when the context passes the threshold in your instructions at a clean stopping
   point (a finished, verified step, not the middle of a change), and before the session
   ends if it committed code that no review has covered, whatever the context size.
+- **Leave another session's open review alone.** A "Review open" note that this run
+  didn't write belongs to the session that wrote it. Don't merge, finish or give up that
+  review, and don't touch its worktree, branch, folders or note. Review only the commits
+  this run made, in place, and leave the `last-reviewed` tag where it is: moving it could
+  mark work as reviewed that no one has reviewed. The cost is that a later review covers
+  this run's commits again. Say in the report that a review was open.
 - **End the session instead of compacting.** After the review, write where the work
   stands into the project's handoff notes, commit locally, and end the session. The
   next session starts fresh from the files alone, which also tests whether step 2
