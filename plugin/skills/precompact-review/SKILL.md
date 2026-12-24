@@ -334,8 +334,8 @@ stopping point, with the work committed:
 3. Move the `last-reviewed` tag to **the commit that was reviewed**, not to the merge:
    the review's own fixes and the work done meanwhile belong to the next review.
 4. Remove the worktree, then the branch (with the safe delete, which refuses if it isn't
-   merged), then the "Review open" note, and the two folders once everything in them has
-   a home.
+   merged), then the "Review open" note, any card asking whether this review is still open,
+   and the two folders once everything in them has a home.
 5. Tell the user: decisions first, then a short table of the findings and what was not
    verified.
 
@@ -386,6 +386,9 @@ there. An unattended run reviews **in place**, with these further changes:
   didn't write belongs to the session that wrote it. Don't merge, finish or give up that
   review, and don't touch its worktree, branch, folders or note. The one exception is the
   `hold` file of step 5, before a timing run or anything else its tests would disturb.
+  Wait at most 30 minutes for its `busy-...` files, since a session that died leaves one
+  behind; then go on, and say in the report that the timing may have been disturbed.
+  Whether a review is open is what the note says, not a card about it.
   Review only the commits this run made, in place (when the run starts, write down the
   newest commit, so they can be told apart), and leave the `last-reviewed` tag where it
   is: moving it could mark work as reviewed that no one has reviewed. The cost is that a
