@@ -384,10 +384,15 @@ there. An unattended run reviews **in place**, with these further changes:
   ends if it committed code that no review has covered, whatever the context size.
 - **Leave another session's open review alone.** A "Review open" note that this run
   didn't write belongs to the session that wrote it. Don't merge, finish or give up that
-  review, and don't touch its worktree, branch, folders or note. Review only the commits
-  this run made, in place, and leave the `last-reviewed` tag where it is: moving it could
-  mark work as reviewed that no one has reviewed. The cost is that a later review covers
-  this run's commits again. Say in the report that a review was open.
+  review, and don't touch its worktree, branch, folders or note. The one exception is the
+  `hold` file of step 5, before a timing run or anything else its tests would disturb.
+  Review only the commits this run made, in place (when the run starts, write down the
+  newest commit, so they can be told apart), and leave the `last-reviewed` tag where it
+  is: moving it could mark work as reviewed that no one has reviewed. The cost is that a
+  later review covers this run's commits again. Say in the report that a review was open,
+  and write one card for the user, unless one is already there: is that review still
+  running, or should it be finished or given up? If its session has ended, the tag waits
+  until someone does.
 - **End the session instead of compacting.** After the review, write where the work
   stands into the project's handoff notes, commit locally, and end the session. The
   next session starts fresh from the files alone, which also tests whether step 2
