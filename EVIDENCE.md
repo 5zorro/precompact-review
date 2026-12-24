@@ -87,7 +87,9 @@ predictions, 144 KB, and it gave reasons and past misses away just the same. Sin
 only the entries the changed files name are copied.
 
 On reasoning alone, with no case behind it: never copying secrets into the folders;
-asking the user to keep the app open.
+asking the user to keep the app open; an unattended run leaving another session's open
+review alone (added 2026-12-23, before any unattended run had used the background
+version).
 
 Still untested: the app closing during a review.
 
