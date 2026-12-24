@@ -87,9 +87,12 @@ predictions, 144 KB, and it gave reasons and past misses away just the same. Sin
 only the entries the changed files name are copied.
 
 On reasoning alone, with no case behind it: never copying secrets into the folders;
-asking the user to keep the app open; an unattended run leaving another session's open
-review alone (added 2026-12-23, before any unattended run had used the background
-version).
+asking the user to keep the app open.
+
+First unattended runs (2026-12-24, two legs of one project's relay, in place as the skill
+says): each wrote its report to a file and its tally row, with the blind order kept. The
+first met another session's open review: it reviewed only its own commits, left that
+review and the `last-reviewed` tag alone, and wrote one card asking about it.
 
 Still untested: the app closing during a review.
 
