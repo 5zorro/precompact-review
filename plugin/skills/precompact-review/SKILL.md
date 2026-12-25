@@ -174,6 +174,9 @@ Its brief holds only:
   checklist area, what is wrong), numbered F1, F2...;
 - before a heavy build or test, wait while a file named `hold` is in the handover folder,
   and keep a file `busy-1` there while it runs, removed even if it fails;
+- no limit on its context: it reads whole files, and as many as it wants. Rules in the
+  user's instructions about keeping the context small don't apply to it. Say so in the
+  brief, because a subagent may load those instructions too;
 - write the report to `fresh.md`, with `END OF REPORT` as the last line, written last.
 
 Leave out the reasons behind the choices (what it can't understand from the code and
