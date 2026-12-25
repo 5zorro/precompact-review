@@ -375,10 +375,10 @@ stopping point, with the work committed:
    and what was not verified.
 
 **Not passed:** merge nothing. Tell the user what is missing, and finish it or ask. If it
-is given up, still do points 5 and 6, since the worktree and the folders hold copies of private
-notes. Its branch isn't merged, so the safe delete refuses: ask the user whether to keep it
-(then write its name and what it holds in the open-items list) or drop its fixes with a
-forced delete. The `last-reviewed` tag stays where it was: the next review covers the work.
+is given up, still do point 6, since the worktree and the folders hold copies of private
+notes, and point 5 before it, since the note it reads goes in point 6. Its branch isn't
+merged, so the safe delete refuses: ask the user whether to keep it (then write its name and
+what it holds in the open-items list) or drop its fixes with a forced delete. The `last-reviewed` tag stays where it was: the next review covers the work.
 
 **While a review is open or not passed, nothing is pushed, released or exported.** If the
 user asks for that, say that a review is open first. Giving a review up ends this: then say what
