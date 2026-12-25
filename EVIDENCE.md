@@ -103,7 +103,8 @@ Naming a review by its session-period (2026-12-24): the user usually compacts ri
 starting the review and sometimes waits for the merge. Told only that "the reviewers are
 done", in a session-period that hadn't started them, they searched the conversation to find
 out whether they had forgotten to compact. Since then the skill says which session-period
-a review is from. Not yet tried on a merge.
+a review is from. First used at a merge the same evening; whether it helps the user, only
+they can say.
 
 Still untested: the app closing during a review.
 
