@@ -68,13 +68,17 @@ it was started in, and what it covers.
   was already open, it is from an earlier session-period. If the review was started after
   that summary, or there is no summary, it is this session-period's. Work it out again
   each time you speak of the review: a compaction in between changes the answer.
+  To count them, add a line to the "Review open" note ("compacted since: <date, time>")
+  the first time you work after each compaction while the review is open. A summary that
+  doesn't mention the review proves nothing: read the note.
 - **Where:** everywhere the user reads it, namely progress lines, the closing message, a
   recap or status line, a question, a button. The same goes for its reviewers, its
   findings and its merge: "the reviewers from the last session-period have reported".
 - **Whether to compact:** some users compact right after part 1, others wait for the
-  merge. Once this session-period's review is merged, add that a bare `/compact` is safe
-  if they were waiting for it. For a review from an earlier session-period, don't bring
-  compacting up because of it.
+  merge. Once this session-period's review is merged, do step 2 (memory gaps) again for
+  what was said and decided since part 1, the merge included; then add that a bare
+  `/compact` is safe, if they were waiting for it. For a review from an earlier
+  session-period, don't bring compacting up because of it.
 
 # Part 1: before compaction (this session)
 
@@ -148,11 +152,11 @@ predictions, mark HIT or MISS, and close or reopen the "pending run" items.
    needs them, leave that test for the merge.
 5. **Write a "Review open" note** in the project's open-items list (or handoff notes):
    when it was started and what it covers, in a few words (the user is told both, see
-   "What to call a review"), the commit reviewed, the branch, the worktree, both folders, both agents' ids (once
-   they are started), and "when it ends, do part 3 of precompact-review". The compacted
-   session works from this note. It names the author's folder, so the fresh reviewer must
-   not meet it: that is why it gets copies made before the note, and stays out of the
-   project's own folder.
+   "What to call a review"), the commit reviewed, the branch, the worktree, both folders,
+   both agents' ids (once they are started), and "when it ends, do part 3 of
+   precompact-review". The compacted session works from this note. It names the author's
+   folder, so the fresh reviewer must not meet it: that is why it gets copies made before
+   the note, and stays out of the project's own folder.
 
 ## 5. Start both reviewers, then hand back
 
