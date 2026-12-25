@@ -375,7 +375,7 @@ stopping point, with the work committed:
    and what was not verified.
 
 **Not passed:** merge nothing. Tell the user what is missing, and finish it or ask. If it
-is given up, still do point 6, since the worktree and the folders hold copies of private
+is given up, still do points 5 and 6, since the worktree and the folders hold copies of private
 notes. Its branch isn't merged, so the safe delete refuses: ask the user whether to keep it
 (then write its name and what it holds in the open-items list) or drop its fixes with a
 forced delete. The `last-reviewed` tag stays where it was: the next review covers the work.
