@@ -75,9 +75,8 @@ it was started in, and what it covers.
   recap or status line, a question, a button. The same goes for its reviewers, its
   findings and its merge: "the reviewers from the last session-period have reported".
 - **Whether to compact:** some users compact right after part 1, others wait for the
-  merge. Once this session-period's review is merged, do step 2 (memory gaps) again for
-  what was said and decided since part 1, the merge included; then add that a bare
-  `/compact` is safe, if they were waiting for it. For a review from an earlier
+  merge. Once this session-period's review is merged, and part 3's point 4 is done, add
+  that a bare `/compact` is safe, if they were waiting for it. For a review from an earlier
   session-period, don't bring compacting up because of it.
 
 # Part 1: before compaction (this session)
@@ -365,14 +364,18 @@ stopping point, with the work committed:
    fails, fix it or take the merge back before going on.
 3. Move the `last-reviewed` tag to **the commit that was reviewed**, not to the merge:
    the review's own fixes and the work done meanwhile belong to the next review.
-4. Remove the worktree, then the branch (with the safe delete, which refuses if it isn't
+4. Look for memory gaps again (step 2), for what was said and decided since part 1, the
+   merge included.
+5. Work out which review it was ("What to call a review"): the "Review open" note holds the
+   compactions since, and goes in the next point.
+6. Remove the worktree, then the branch (with the safe delete, which refuses if it isn't
    merged), then the "Review open" note, any card asking whether this review is still open,
    and the two folders once everything in them has a home.
-5. Tell the user which review it was ("What to call a review"), then the decisions, then a
-   short table of the findings and what was not verified.
+7. Tell the user which review it was, then the decisions, then a short table of the findings
+   and what was not verified.
 
 **Not passed:** merge nothing. Tell the user what is missing, and finish it or ask. If it
-is given up, still do point 4, since the worktree and the folders hold copies of private
+is given up, still do point 6, since the worktree and the folders hold copies of private
 notes. Its branch isn't merged, so the safe delete refuses: ask the user whether to keep it
 (then write its name and what it holds in the open-items list) or drop its fixes with a
 forced delete. The `last-reviewed` tag stays where it was: the next review covers the work.
