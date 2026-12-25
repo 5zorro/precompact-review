@@ -49,6 +49,33 @@ is covered by the next review, because the last-reviewed mark (step 1) hasn't mo
 An unattended run that finds another session's review open does neither: see "Unattended
 runs".
 
+## What to call a review when you speak to the user
+
+A **session-period** is the stretch of a session between two compactions. A review often
+reports in a later session-period than the one it was started in, and then "the review is
+done" makes the user wonder whether they forgot to compact. So never write just "the
+review" or "the reviewers": the first time a message names one, say which session-period
+it was started in, and what it covers.
+
+| It was started | Say |
+|---|---|
+| since the last compaction | "this session-period's review (saved worlds)" |
+| before the last compaction | "the review from the last session-period (saved worlds)" |
+| before the last two or more | "the review from two session-periods ago (saved worlds)"; when you can't count them, "the review started on <date, time>, before the last compaction" |
+| by another session | "another session's review" |
+
+- **How to tell:** if your context opens with a compaction summary that says the review
+  was already open, it is from an earlier session-period. If the review was started after
+  that summary, or there is no summary, it is this session-period's. Work it out again
+  each time you speak of the review: a compaction in between changes the answer.
+- **Where:** everywhere the user reads it, namely progress lines, the closing message, a
+  recap or status line, a question, a button. The same goes for its reviewers, its
+  findings and its merge: "the reviewers from the last session-period have reported".
+- **Whether to compact:** some users compact right after part 1, others wait for the
+  merge. Once this session-period's review is merged, add that a bare `/compact` is safe
+  if they were waiting for it. For a review from an earlier session-period, don't bring
+  compacting up because of it.
+
 # Part 1: before compaction (this session)
 
 ## 1. Inventory
@@ -120,7 +147,8 @@ predictions, mark HIT or MISS, and close or reopen the "pending run" items.
    Never copy passwords, keys or other secrets, which ignored files often hold. If a test
    needs them, leave that test for the merge.
 5. **Write a "Review open" note** in the project's open-items list (or handoff notes):
-   the commit reviewed, the branch, the worktree, both folders, both agents' ids (once
+   when it was started and what it covers, in a few words (the user is told both, see
+   "What to call a review"), the commit reviewed, the branch, the worktree, both folders, both agents' ids (once
    they are started), and "when it ends, do part 3 of precompact-review". The compacted
    session works from this note. It names the author's folder, so the fresh reviewer must
    not meet it: that is why it gets copies made before the note, and stays out of the
@@ -336,8 +364,8 @@ stopping point, with the work committed:
 4. Remove the worktree, then the branch (with the safe delete, which refuses if it isn't
    merged), then the "Review open" note, any card asking whether this review is still open,
    and the two folders once everything in them has a home.
-5. Tell the user: decisions first, then a short table of the findings and what was not
-   verified.
+5. Tell the user which review it was ("What to call a review"), then the decisions, then a
+   short table of the findings and what was not verified.
 
 **Not passed:** merge nothing. Tell the user what is missing, and finish it or ask. If it
 is given up, still do point 4, since the worktree and the folders hold copies of private

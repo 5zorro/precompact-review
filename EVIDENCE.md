@@ -99,6 +99,12 @@ started after that review was merged and its note removed, but took it for open 
 card was still there, and left the tag alone too (safe, but needless). Since then the merge
 also removes such a card, and the note decides, not the card.
 
+Naming a review by its session-period (2026-12-24): the user usually compacts right after
+starting the review and sometimes waits for the merge. Told only that "the reviewers are
+done", in a session-period that hadn't started them, they searched the conversation to find
+out whether they had forgotten to compact. Since then the skill says which session-period
+a review is from. Not yet tried on a merge.
+
 Still untested: the app closing during a review.
 
 What the change gives up: blindness used to follow from the order alone (the author's
