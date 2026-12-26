@@ -78,6 +78,13 @@ it was started in, and what it covers.
   merge. Once this session-period's review is merged, and part 3's point 4 is done, add
   that a bare `/compact` is safe, if they were waiting for it. For a review from an earlier
   session-period, don't bring compacting up because of it.
+- **Compact, or review first?** Before you say that `/compact` alone is enough, look at what
+  was done since the reviewed commit, plans and brainstorming included, not only code:
+  - only the review's own fixes, or a one-off clarification: `/compact` is enough;
+  - code, or brainstorming that took up much of the session's context (many decisions, or a
+    plan written): suggest this review first, even if no code was touched. By then real
+    planning has happened, and what was written down has likely drifted from what the user
+    meant. The author's check of intent (step 9) is what finds that.
 
 # Part 1: before compaction (this session)
 
