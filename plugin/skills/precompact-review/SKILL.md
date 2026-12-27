@@ -189,7 +189,12 @@ Its brief holds only:
   and keep a file `busy-1` there while it runs, removed even if it fails;
 - no limit on its context: it reads whole files, and as many as it wants. Rules about
   keeping the context small, which it may have loaded with the user's instructions, don't
-  apply to it;
+  apply to it. Nor does any rule or skill that says to outline or search first and then
+  read only the part that matters: that picks what to read by what already looks relevant,
+  and this reviewer is there for what nobody thought relevant. It reads the changed files
+  whole, then widely around them (what calls them, what they call, their neighbours, the
+  project's documents), until it understands how the change fits the project. An outline
+  or a search may help it find more to read, never less;
 - write the report to `fresh.md`, with `END OF REPORT` as the last line, written last.
 
 Leave out the reasons behind the choices (what it can't understand from the code and
@@ -236,6 +241,10 @@ that step 9 survives if your own context is compacted.
   - auditability and understandability, most of all in the implementation plans
     and the final UI, which the user reads and uses directly
   - temporary code, special cases and TODOs added
+  - size, as a prompt to look and not a limit: a code file the change took past about 800
+    lines, or made longer beyond that, does one job, or is split by job (never by length
+    alone); if it stays whole, the reason is written in the project's handoff. New or
+    changed code lines stay under 120 characters. Generated files and data don't count
 
   A finding that only restates existing debt the change didn't touch goes to the
   project's open-items list, not into the fix list.
