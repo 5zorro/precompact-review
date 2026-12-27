@@ -93,6 +93,18 @@ it was started in, and what it covers.
   first?" (above) doesn't say otherwise. For a review from an earlier
   session-period, don't bring compacting up because of it.
 
+## The last line says what to type next
+
+A user who has to run a command wants to start it first and read the rest while it runs. So
+when a message asks for one, the command stands at the very bottom, on a line of its own,
+and not in the prose above. Only a question may stand below it.
+
+| When | Last line |
+|---|---|
+| both reviewers have been started (step 5) | "**Run next: `/compact`**, as this session-period's review is running and everything is in files" |
+| this session-period's review is merged, and "Whether to compact" above allows it | "**Run next: `/compact`**, as the review is merged" |
+| a finished step that no review covers, with a large context | "**Run next: `/precompact-review`**, as <step> is finished" |
+
 # Part 1: before compaction (this session)
 
 ## 1. Inventory
@@ -210,7 +222,8 @@ off (build folders, ports, a running app); which project checks must wait for pa
 
 Then tell the user, in a few lines: what is being reviewed, that every key detail is in
 a file, that **a bare `/compact` is safe now**, and that the app should stay open until
-the review reports, because closing it will probably end both reviewers (not tried).
+the review reports, because closing it will probably end both reviewers (not tried). The
+last line is the command ("The last line says what to type next").
 Don't write a tailored `/compact <instructions>` line: it only repeats what the files
 already hold, and its benefit has never been measured. If, after compactions, the user
 finds themselves re-explaining things, that is the evidence to reconsider.

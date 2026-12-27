@@ -42,10 +42,11 @@ current context size, at the start of every turn.
 
 - Under 250,000, or "unknown" (no reply yet in the session or since the last
   compaction): say nothing about it.
-- 250,000 or more: once per turn, in the closing message, give the context size and
-  one suggestion: run `/precompact-review` now, or name the next clean stopping point
-  for it (a finished, verified step, not the middle of a change). Suggest only: do not
-  compact, start the review, or begin wrap-down steps on your own. In an unattended
+- 250,000 or more: once per turn, at the very bottom of the closing message, give the
+  context size and, on the last line, what to run next with the command first:
+  "**Run next: `/precompact-review`**, as <step> is finished", or "**Nothing to run
+  yet:** `/precompact-review` after <the next clean stopping point>" (a finished,
+  verified step, not the middle of a change). Suggest only: do not compact, start the review, or begin wrap-down steps on your own. In an unattended
   run (no user present), run the review yourself at that stopping point instead, as
   the skill's "Unattended runs" section says.
 - If the hook's note says the user's message mentions compacting, follow that note
