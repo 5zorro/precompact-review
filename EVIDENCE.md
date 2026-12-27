@@ -113,6 +113,11 @@ read whole files already, by its brief. In the first review with the new words i
 defects that the author hadn't, 13 of them in a tool that it tried on other people's code;
 one review shows nothing about the words themselves.
 
+That it leaves out the lists of open items and decisions, and that "Compact, or review
+first?" stands before the ways to run a review: both come from a review's findings the same
+evening (wide reading would have led to those lists; the question stood where nobody looks
+who asks it). Reasoning alone: untested.
+
 The size line in the checklist (2026-12-26): asked for by the maintainer; 800 lines and
 120 characters are judgement, not measured.
 
