@@ -101,7 +101,7 @@ and not in the prose above. Only a question may stand below it.
 
 | When | Last line |
 |---|---|
-| both reviewers have been started (step 5) | "**Run next: `/compact`**, as this session-period's review is running and everything is in files" |
+| both reviewers have been started (step 5) | "**Run next: `/compact`** right away to save usage, as this session-period's review is running and everything is in files" |
 | this session-period's review is merged, and "Whether to compact" above allows it | "**Run next: `/compact`**, as the review is merged" |
 | a finished step that no review covers, with a large context | "**Run next: `/precompact-review`**, as <step> is finished" |
 
@@ -224,6 +224,16 @@ Then tell the user, in a few lines: what is being reviewed, that every key detai
 a file, that **a bare `/compact` is safe now**, and that the app should stay open until
 the review reports, because closing it will probably end both reviewers (not tried). The
 last line is the command ("The last line says what to type next").
+
+**Warn about usage in that message**, just above the last line, in one or two sentences:
+compacting now saves usage, because until then every reply reads the whole context again,
+while both reviewers draw on the same plan limit; and after a pause of about an hour the
+context is no longer cached, so one reply, or the compaction itself, costs many times more.
+Add that they can still ask a few things first, while the details are fresh: best straight
+away, not after a break. It is a warning, not a gate: answer what they ask. Later messages
+before the compaction keep the last line and leave the warning out. What was measured is in
+the repository's EVIDENCE.md ("Changes since the 14 reviews").
+
 Don't write a tailored `/compact <instructions>` line: it only repeats what the files
 already hold, and its benefit has never been measured. If, after compactions, the user
 finds themselves re-explaining things, that is the evidence to reconsider.

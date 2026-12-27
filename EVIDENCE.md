@@ -121,6 +121,23 @@ who asks it). Reasoning alone: untested.
 The size line in the checklist (2026-12-26): asked for by the maintainer; 800 lines and
 120 characters are judgement, not measured.
 
+The usage warning when the reviewers have started (2026-12-27): asked for by the
+maintainer, who saw a single prompt answered between the start and the compaction use about
+10% of the 5-hour limit. Counted from the transcripts of five reviews that week, in one
+long session (contexts of about 440,000 to 680,000 tokens). The unit is a million plain
+input tokens, weighted by the public price ratios (cached read 0.1, cache write 1.25 or 2,
+output 5); how a plan's limit weighs them isn't published.
+
+| What | Cost |
+|---|---|
+| one prompt answered within the hour (two cases: 1 and 5 calls) | 0.07 and 0.24 |
+| one prompt answered after a pause of two hours (one case: 442,000 tokens cached anew) | about 1.0 |
+| both reviewers, in their first 15 minutes | 1.8 to 2.2 |
+| both reviewers, whole review (three finished ones) | 5.0 to 6.4 |
+
+So most of what is seen beside such a prompt is the reviewers' own use, which compacting
+doesn't lower; what it saves is the reply's share, small at once and large after a pause.
+
 Still untested: the app closing during a review.
 
 What the change gives up: blindness used to follow from the order alone (the author's
@@ -136,7 +153,8 @@ ran the old way, now called "in place".
   other's, but the sorting was not checked by a third party.
 - **Effort.** The subagent ran at high effort from 2026-11-28; earlier reviews used
   the default. The rows are too few to compare the two.
-- **Cost.** Neither the tokens nor the time a review takes were measured in these 14.
+- **Cost.** Neither the tokens nor the time a review takes were measured in these 14 (for
+  tokens in later ones, see the usage warning above).
 - **Missed defects.** Only defects that one of the two reviewers found are counted.
   How many neither found is unknown; planting known defects in a copy of a real change
   would measure it.
