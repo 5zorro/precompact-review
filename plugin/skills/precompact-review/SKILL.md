@@ -28,6 +28,15 @@ comparison shows what each reviewer adds.
 
 ## Which way to run it
 
+- **Compact, or review first?** Before you say that `/compact` alone is enough, look at what
+  was done since the reviewed commit, plans and brainstorming included, not only code:
+  - only the review's own fixes, or a one-off clarification (a decision or two, written
+    down): `/compact` is enough;
+  - code, or brainstorming that took up much of the session's context (many decisions, or a
+    plan written): suggest this review first, even if no code was touched. By then real
+    planning has happened, and what was written down may have drifted from what the user
+    meant (the maintainer's judgement, 2026-12-26; not measured). The author's check of
+    intent (step 9) is what finds that.
 - **In the background** (the default when the user is present): only part 1 holds the
   user up. A fork of this session is the author: it starts with the whole conversation
   and has its own context, so this session's compaction doesn't stop it (seen, in few
@@ -36,9 +45,6 @@ comparison shows what each reviewer adds.
   unattended run, in a folder without git, when you may not commit, when the agent can't
   start a fork, or when the user asks for it. Follow "In place" near the end, and
   "Unattended runs" if no one is present.
-
-Not sure that a review is needed at all? See "Compact, or review first?" under "What to
-call a review when you speak to the user".
 
 | Part | Who | When |
 |---|---|---|
@@ -79,18 +85,9 @@ it was started in, and what it covers.
   findings and its merge: "the reviewers from the last session-period have reported".
 - **Whether to compact:** some users compact right after part 1, others wait for the
   merge. Once this session-period's review is merged, and part 3's point 4 is done, add
-  that a bare `/compact` is safe, if they were waiting for it and the next point doesn't
-  say otherwise. For a review from an earlier
+  that a bare `/compact` is safe, if they were waiting for it and "Compact, or review
+  first?" (under "Which way to run it") doesn't say otherwise. For a review from an earlier
   session-period, don't bring compacting up because of it.
-- **Compact, or review first?** Before you say that `/compact` alone is enough, look at what
-  was done since the reviewed commit, plans and brainstorming included, not only code:
-  - only the review's own fixes, or a one-off clarification (a decision or two, written
-    down): `/compact` is enough;
-  - code, or brainstorming that took up much of the session's context (many decisions, or a
-    plan written): suggest this review first, even if no code was touched. By then real
-    planning has happened, and what was written down may have drifted from what the user
-    meant (the maintainer's judgement, 2026-12-26; not measured). The author's check of
-    intent (step 9) is what finds that.
 
 # Part 1: before compaction (this session)
 
@@ -193,7 +190,8 @@ Its brief holds only:
   read only the part that matters: that picks what to read by what already looks relevant,
   and this reviewer is there for what nobody thought relevant. It reads the changed files
   whole, then widely around them (what calls them, what they call, their neighbours, the
-  project's documents), until it understands how the change fits the project. An outline
+  project's documents but for its lists of open items and decisions, if git keeps those:
+  step 4 says why), until it understands how the change fits the project. An outline
   or a search may help it find more to read, never less;
 - write the report to `fresh.md`, with `END OF REPORT` as the last line, written last.
 
