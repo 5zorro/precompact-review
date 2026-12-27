@@ -106,6 +106,16 @@ out whether they had forgotten to compact. Since then the skill says which sessi
 a review is from. First used at a merge the same evening; whether it helps the user, only
 they can say.
 
+Reading widely (2026-12-26): the maintainer asked that fresh reviewers not be held to an
+outline of the code first, as their own instructions had just told every session, for "a
+wider search and better understanding of the code base". The fresh reviewer before it had
+read whole files already, by its brief. In the first review with the new words it found 21
+defects that the author hadn't, 13 of them in a tool that it tried on other people's code;
+one review shows nothing about the words themselves.
+
+The size line in the checklist (2026-12-26): asked for by the maintainer; 800 lines and
+120 characters are judgement, not measured.
+
 Still untested: the app closing during a review.
 
 What the change gives up: blindness used to follow from the order alone (the author's
