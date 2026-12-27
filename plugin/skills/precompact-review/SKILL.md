@@ -235,6 +235,10 @@ that step 9 survives if your own context is compacted.
   - auditability and understandability, most of all in the implementation plans
     and the final UI, which the user reads and uses directly
   - temporary code, special cases and TODOs added
+  - size, as a prompt to look and not a limit: a code file the change took past about 800
+    lines, or made longer beyond that, does one job, or is split by job (never by length
+    alone); if it stays whole, the reason is written in the project's handoff. New or
+    changed code lines stay under 120 characters. Generated files and data don't count
 
   A finding that only restates existing debt the change didn't touch goes to the
   project's open-items list, not into the fix list.
