@@ -46,7 +46,9 @@ current context size, at the start of every turn.
   context size and, on the last line, what to run next with the command first:
   "**Run next: `/precompact-review`**, as <step> is finished", or "**Nothing to run
   yet:** `/precompact-review` after <the next clean stopping point>" (a finished,
-  verified step, not the middle of a change). Suggest only: do not compact, start the review, or begin wrap-down steps on your own. In an unattended
+  verified step, not the middle of a change). While a review runs or when it has just
+  been merged, the last line is the one that the skill gives instead. Suggest only: do
+  not compact, start the review, or begin wrap-down steps on your own. In an unattended
   run (no user present), run the review yourself at that stopping point instead, as
   the skill's "Unattended runs" section says.
 - If the hook's note says the user's message mentions compacting, follow that note

@@ -102,8 +102,12 @@ and not in the prose above. Only a question may stand below it.
 | When | Last line |
 |---|---|
 | both reviewers have been started (step 5) | "**Run next: `/compact`** right away to save usage, as this session-period's review is running and everything is in files" |
-| this session-period's review is merged, and "Whether to compact" above allows it | "**Run next: `/compact`**, as the review is merged" |
-| a finished step that no review covers, with a large context | "**Run next: `/precompact-review`**, as <step> is finished" |
+| this session-period's review is merged (part 3) or was done in place, and "Whether to compact" above allows it | "**Run next: `/compact`**, as this session-period's review is merged" (in place: "is done") |
+| only the review's own fixes or a clarification since ("Compact, or review first?") | "**Run next: `/compact`**, as nothing new needs a review" |
+
+These go before what the user's instructions say of the last line at a certain context size:
+that suggests this review, which has just run. Write a command as the user types it: a
+plugin's has the plugin's name before it.
 
 # Part 1: before compaction (this session)
 
@@ -207,8 +211,9 @@ Its brief holds only:
   and this reviewer is there for what nobody thought relevant. It reads the changed files
   whole, then widely around them (what calls them, what they call, their neighbours, the
   project's documents but for its lists of open items and decisions, if git keeps those,
-  as whoever has read the known defects no longer looks with fresh eyes), until it understands how the change fits the project. An outline
-  or a search may help it find more to read, never less;
+  as whoever has read the known defects no longer looks with fresh eyes), until it
+  understands how the change fits the project. An outline or a search may help it find more
+  to read, never less;
 - write the report to `fresh.md`, with `END OF REPORT` as the last line, written last.
 
 Leave out the reasons behind the choices (what it can't understand from the code and
@@ -422,7 +427,8 @@ stopping point, with the work committed:
    merged), then the "Review open" note, any card asking whether this review is still open,
    and the two folders once everything in them has a home.
 7. Tell the user which review it was, then the decisions, then a short table of the findings
-   and what was not verified.
+   and what was not verified. If compacting comes next, that is the last line ("The last line
+   says what to type next").
 
 **Not passed:** merge nothing. Tell the user what is missing, and finish it or ask. If it
 is given up, still do point 6, since the worktree and the folders hold copies of private

@@ -118,6 +118,10 @@ first?" stands before the ways to run a review: both come from a review's findin
 evening (wide reading would have led to those lists; the question stood where nobody looks
 who asks it). Reasoning alone: untested.
 
+That the command to type next stands on the last line of a message (2026-12-27): the
+maintainer found it buried in the prose each time, and starts the command before reading
+the rest. One user's habit; untested on others.
+
 The size line in the checklist (2026-12-26): asked for by the maintainer; 800 lines and
 120 characters are judgement, not measured.
 
