@@ -105,9 +105,15 @@ and not in the prose above. Only a question may stand below it.
 | this session-period's review is merged (part 3) or was done in place, and "Whether to compact" above allows it | "**Run next: `/compact`**, as this session-period's review is merged" (in place: "is done") |
 | only the review's own fixes or a clarification since ("Compact, or review first?") | "**Run next: `/compact`**, as nothing new needs a review" |
 
-These go before what the user's instructions say of the last line at a certain context size:
-that suggests this review, which has just run. Write a command as the user types it: a
-plugin's has the plugin's name before it.
+These count more than what the user's instructions say of the last line at a certain context
+size: that suggests this review, which has just run. For a review from an earlier
+session-period, running or merged, the table has no line: then what those instructions say
+counts, about the work done since. Write a command as the user types it: a plugin's has the
+plugin's name before it.
+
+**"Everything is in files" has to be true each time it is said.** The user may go on talking
+after the reviewers have started, and decide things. Write them down (step 2) before you
+repeat the line.
 
 # Part 1: before compaction (this session)
 
@@ -232,8 +238,9 @@ last line is the command ("The last line says what to type next").
 
 **Warn about usage in that message**, just above the last line, in one or two sentences:
 compacting now saves usage, because until then every reply reads the whole context again,
-while both reviewers draw on the same plan limit; and after a pause of about an hour the
-context is no longer cached, so one reply, or the compaction itself, costs many times more.
+while both reviewers draw on the same plan limit; and after a pause the context is no longer
+cached (for some users after an hour, for others after minutes), so one reply, or the
+compaction itself, costs many times more.
 Add that they can still ask a few things first, while the details are fresh: best straight
 away, not after a break. It is a warning, not a gate: answer what they ask. Later messages
 before the compaction keep the last line and leave the warning out. What was measured is in
